@@ -4,152 +4,422 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silvia Mau, fotógrafa</title>
-<meta name="description" content="Silvia Mau, fotógrafa en Madrid. Hilos y otros trabajos.">
-<link rel="icon" href="imagenes/marca.png">
+<meta name="description" content="Silvia Mau, fotógrafa. Hilos, una serie fotográfica, y Álveo, el fotolibro que nació de ella.">
+<link rel="icon" href="obra/marca.png">
 <style>
+@font-face{font-family:Garamond;src:url(fuentes/garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Jost;src:url(fuentes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--papel:#eceef1;--tinta:#1d1e20;--gris:#5f6266;--g:max(5vw,20px)}
+:root{color-scheme:light;--papel:#eceef1;--tinta:#1d1e20;--gris:#5a5d61;--hilo:#3d7a58;--carton:#b3aea4;--g:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+body{margin:0;position:relative;background:var(--papel);color:var(--tinta);font:400 18px/1.6 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,figure{margin:0;padding:0;font-weight:inherit}ul{list-style:none}
-h2{font-size:clamp(34px,4.6vw,60px);font-weight:300;line-height:1.05;letter-spacing:-.01em}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+h2{font-size:clamp(52px,9vw,136px);font-weight:200;line-height:1;letter-spacing:-.025em;margin-left:-.04em}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:1px solid currentColor;outline-offset:4px}
-img{display:block;max-width:100%}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:1px solid var(--hilo);outline-offset:5px}
+img{display:block}
+.sobre{position:relative;z-index:2}
+#hilo{position:absolute;inset:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+#hilo path{fill:none;stroke:var(--hilo);stroke-width:1.6;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg id="hilo" aria-hidden="true"><path/></svg>
 
 <style>
-header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--g)}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--g)}
 header img{height:52px;width:auto}
-nav{display:flex;gap:clamp(16px,2.6vw,38px)}nav a{padding:10px 0}
-.portada{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden}
-.portada>img{position:absolute;right:0;top:50%;width:min(92vw,150svh);max-width:none;transform:translateY(-50%);
- -webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);mask-composite:intersect;animation:llegar 2.4s ease-out both}
+nav{display:flex;gap:clamp(18px,2.8vw,42px)}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.portada{position:relative;overflow-x:clip;height:100vh;height:100svh;min-height:540px}
+.hoja{position:absolute;right:0;top:50%;width:min(92vw,150svh);transform:translateY(-50%)}
+.hoja img{width:100%;height:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);mask-composite:intersect;animation:llegar 2.4s ease-out both}
 @keyframes llegar{from{opacity:0}}
-.portada div{position:absolute;left:var(--g);bottom:clamp(28px,6vh,64px)}
-h1{font-size:clamp(44px,7vw,96px);font-weight:200;line-height:1;letter-spacing:-.02em;margin-left:-.05em}
-.portada p{margin-top:14px;color:var(--gris)}
-@media(max-width:640px){header{align-items:flex-start}header img{height:46px}nav{flex-direction:column;gap:0;text-align:right}nav a{padding:6px 0}.portada>img{width:150vw;right:-28vw;top:46%}}
+.portada h1{position:absolute;left:var(--g);bottom:clamp(28px,7vh,72px);font-size:clamp(44px,7vw,100px);font-weight:200;line-height:1;letter-spacing:-.02em;margin-left:-.05em}
+i[data-h]{position:absolute;width:0;height:0}
+@media(max-width:640px){.hoja{width:150vw;right:-28vw;top:46%}}
 </style>
 <header>
-  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="imagenes/logo.png" alt="" width="306" height="512"></a>
-  <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#artes">Artes</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.png" alt="" width="306" height="512"></a>
+  <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#alveo">Álveo</a><a href="#silvia">Silvia</a></nav>
 </header>
 <section class="portada" id="inicio">
-  <img src="imagenes/hilos-5.jpg" alt="Una hoja seca, casi transparente, sobre fondo blanco">
-  <div><h1>Silvia Mau</h1><p>Fotógrafa. Madrid.</p></div>
+  <div class="hoja"><img src="obra/hilos-5.jpg" width="1192" height="789" alt="Una hoja seca, casi transparente"><i data-h style="left:67.6%;top:72.2%"></i></div>
+  <h1 class="sobre">Silvia Mau</h1>
+  <i data-h style="left:74%;top:97%"></i>
 </section>
 
-<style>
-.pr{padding:clamp(56px,9vh,110px) 0;background:var(--f);color:var(--t,var(--tinta))}
-.cab{display:flex;justify-content:space-between;align-items:center;padding:0 var(--g);margin-bottom:clamp(22px,3.4vh,40px)}
-.fl{display:flex;gap:6px;margin-right:-12px}.fl button{width:48px;height:48px;display:grid;place-items:center;transition:opacity .3s}.fl button:disabled{opacity:.25;cursor:default}
-.fl svg,dialog svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1}
-.pr [data-i]{cursor:zoom-in}
-.serie{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(40px,11vh,130px);padding:0 var(--g)}
-.serie img{width:100%;height:auto}
-.serie :nth-child(1){grid-column:1/10}.serie :nth-child(2){grid-column:7/13}.serie :nth-child(3){grid-column:1/13}.serie :nth-child(4){grid-column:1/8}.serie :nth-child(5){grid-column:6/13}
-.tira{display:flex;gap:clamp(10px,1.4vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);padding:0 var(--g);scrollbar-width:none}
-.tira::-webkit-scrollbar{display:none}
-.tira button{flex:none;scroll-snap-align:start}
-.tira img{height:min(68vh,56vw);width:auto;max-width:none}
-@media(max-width:640px){.serie{row-gap:28px}.serie :nth-child(n){grid-column:1/13}.serie :nth-child(2){grid-column:3/13}.serie :nth-child(4){grid-column:1/11}}
-</style>
 <main>
-<div id="series"></div>
-
 <style>
-.yo{padding:clamp(72px,13vh,150px) var(--g)}
-.dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,84px);align-items:start}
-@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}
-.yo img{width:min(221px,56vw)}
-.yo h2{margin-bottom:28px}
-.yo p{max-width:34em;font-size:19px}.yo p+p{margin-top:1em}
-.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px clamp(28px,4vw,64px);margin-top:clamp(44px,7vh,76px)}
-.datos h3{font-size:19px;margin-bottom:10px}.datos li{color:var(--gris);padding:4px 0}
+.piel{position:relative}
+.piel canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh}
+.paso{position:relative;min-height:96vh;min-height:96svh;display:flex;align-items:center;padding:0 var(--g)}
+.paso .sobre{width:min(100%,clamp(300px,42vw,660px));text-shadow:0 0 10px var(--papel),0 0 10px var(--papel),0 0 18px var(--papel),0 0 26px var(--papel)}
+.paso p{font-size:clamp(22px,2.35vw,34px);font-weight:300;line-height:1.42}
+.paso p+p{margin-top:.9em}
+.paso.d{justify-content:flex-end}.paso.c{justify-content:center}
+.paso h2+p{margin-top:.8em}
 </style>
-<section class="yo" id="sobre-mi">
-  <div class="dos">
-    <img src="imagenes/silvia.jpg" width="221" height="221" alt="Silvia Mau junto a su cámara">
-    <div>
-      <h2>Sobre mí</h2>
-      <p>Soy extremeña y vivo en Madrid. Estudié audiovisuales y llegué a la fotografía por su lado más conceptual.</p>
-      <p>En 2019 cursé El Proyecto Fotográfico Personal con Rosa Isabel Vázquez, en la escuela La Máquina. De ahí salió <em>Hilos</em>. Después vino la maqueta del fotolibro <em>Álveo</em>.</p>
-      <p>Fotografío el cuerpo, el paisaje y lo que tienen en común.</p>
-      <div class="datos">
-        <div><h3>Exposiciones</h3><ul>
-          <li>Diversas, festival Las Presentes. La Siberia extremeña, 2021–2022</li>
-          <li>El Poso, colectiva. Madrid, 2020</li>
-          <li>Hotel Virrey, individual. Arnedo, 2013</li>
-          <li>Espacio Platea, individual. La Rioja, 2012</li></ul></div>
-        <div><h3>Publicaciones</h3><ul><li>El Mundo</li><li>Marca</li><li>Diario La Rioja</li><li>TopChef</li><li>La Vía Go</li></ul></div>
-      </div>
-    </div>
-  </div>
+<section class="piel" id="hilos">
+  <canvas id="nervios" aria-hidden="true"></canvas>
+  <div class="paso"><div class="sobre"><h2>Hilos</h2></div><i data-h style="left:60%;top:40%"></i></div>
+  <div class="paso d"><div class="sobre"><p>Antiguas experiencias dolorosas que atravesaron nuestros antepasados pueden llegar hasta nosotros en forma de heridas emocionales que no terminan de cerrar.</p><p>Estas huellas epigenéticas se transmiten silenciosamente a través de las generaciones, como una herencia invisible, manteniéndose ocultas bajo la piel.</p></div><i data-h style="left:30%;top:50%"></i></div>
+  <div class="paso"><div class="sobre"><p>El rechazo al sufrimiento emocional, la inconsciencia o la propia negación, hacen que no podamos prestar suficiente atención a estas fracturas que vamos tapando durante años.</p></div><i data-h style="left:73%;top:45%"></i></div>
+  <div class="paso d"><div class="sobre"><p>Hay algo ahí, en lo más profundo de nosotros, que no nos pertenece. Un dolor prestado nos ha transformado en alguien que quizá no somos, bloqueándonos, condicionando nuestras vidas.</p></div><i data-h style="left:26%;top:55%"></i></div>
 </section>
-</main>
 
 <style>
-footer{background:#fff;padding:clamp(80px,16vh,180px) var(--g) 28px}
-footer .mail{display:inline-block;font-size:clamp(28px,6vw,84px);font-weight:200;line-height:1.1;letter-spacing:-.02em;text-underline-offset:.16em}
-.redes{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}.redes a{padding:10px 0}
-footer small{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(64px,12vh,130px);font-size:15px;color:var(--gris)}
+.serie{position:relative;background:var(--papel);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(90px,22vh,240px);padding:clamp(60px,14vh,160px) 0}
+.foto{position:relative;margin:0}
+.foto button{position:relative;display:block;width:100%;overflow:hidden;z-index:2;cursor:zoom-in}
+.foto button[aria-expanded=true]{cursor:zoom-out}
+.foto img{width:100%;height:auto;transition:transform 1.7s cubic-bezier(.3,0,.1,1)}
+.foto figcaption{position:relative;z-index:2;min-height:3.2em;padding:14px 0 0;max-width:26em;color:var(--gris);opacity:0;transition:opacity .7s}
+.foto button[aria-expanded=true]+figcaption{opacity:1;transition-delay:.7s}
+.nudo{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;margin:-15px;transition:opacity .4s}
+.nudo::before,.nudo::after{content:"";position:absolute;inset:0;border:1.5px solid var(--hilo);border-radius:50%;background:#fff3}
+.nudo::before{inset:11px;background:var(--hilo)}
+.nudo::after{animation:pulso 3.6s ease-out infinite}
+@keyframes pulso{0%{transform:scale(.4);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
+[aria-expanded=true] .nudo{opacity:0}
+.f1{grid-column:1/9}.f2{grid-column:7/12}.f3{grid-column:1/13}.f4{grid-column:3/9}.f5{grid-column:6/13}
+.f1 figcaption,.f3 figcaption{padding-left:var(--g)}
+@media(max-width:640px){.serie{row-gap:64px}.f1{grid-column:1/12}.f2{grid-column:3/13}.f4{grid-column:1/11}.f5{grid-column:2/13}.f4 figcaption{padding-left:var(--g)}}
 </style>
+<section class="serie" aria-label="Fotografías de Hilos">
+  <figure class="foto f1" data-n="1" data-x=".27" data-y=".53" data-z="3.1"><i data-h style="left:88%;top:-3%"></i><i data-h style="left:55%;top:50%"></i></figure>
+  <figure class="foto f2" data-n="2" data-x=".41" data-y=".45" data-z="2.5"><i data-h style="left:-16%;top:18%"></i><i data-h style="left:50%;top:60%"></i></figure>
+  <figure class="foto f3" data-n="3" data-x=".45" data-y=".5" data-z="2.7"><i data-h style="left:86%;top:-5%"></i><i data-h style="left:40%;top:50%"></i></figure>
+  <figure class="foto f4" data-n="4" data-x=".535" data-y=".5" data-z="2.9"><i data-h style="left:-14%;top:8%"></i><i data-h style="left:55%;top:55%"></i></figure>
+  <figure class="foto f5" data-n="5" data-x=".47" data-y=".5" data-z="2.4"><i data-h style="left:-12%;top:20%"></i><i data-h style="left:67.6%;top:72.2%"></i></figure>
+</section>
+
+<style>
+.cierre{position:relative;min-height:110vh;display:grid;align-content:center;padding:12vh var(--g);background:linear-gradient(var(--papel),#f7f6f3 45%,#f7f6f3)}
+.cierre p{font-size:clamp(26px,3.6vw,54px);font-weight:200;line-height:1.25;letter-spacing:-.01em;max-width:19em}
+.cierre p+p{margin:1em 0 0 auto;width:min(17em,100%)}
+.costura{position:relative;z-index:2;height:120px;margin-top:-60px;margin-bottom:-60px;pointer-events:none}
+.costura svg{width:100%;height:100%;display:block}
+.costura path{fill:none;stroke:var(--hilo);stroke-width:2;stroke-linecap:round}
+</style>
+<section class="cierre">
+  <p class="sobre">Este trabajo es una travesía personal que surge de la necesidad de curar antiguas heridas, iluminando esas grietas desoídas en el tiempo, devolviéndole su espacio al dolor.</p>
+  <p class="sobre">Solo tras la entrega se abre la puerta a una posible liberación.</p>
+  <i data-h style="left:86%;top:24%"></i><i data-h style="left:16%;top:80%"></i>
+</section>
+<div class="costura" aria-hidden="true"><svg></svg></div>
+
+<style>
+.alveo{position:relative;background:var(--carton);padding:clamp(120px,24vh,240px) 0 clamp(80px,16vh,170px) clamp(40px,8vw,120px);overflow-x:clip}
+.alveo canvas{position:absolute;inset:0;width:100%;height:min(100%,1300px);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
+.alveo.fin{padding-top:clamp(70px,13vh,140px)}.fin .prosa{margin-top:0}
+.lomo{position:absolute;left:0;top:0;bottom:0;width:clamp(22px,4vw,58px);background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='210' preserveAspectRatio='none' viewBox='0 0 58 210'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%23f7f5ef' stroke-width='3.4'%3E%3Cpath d='M0 14q14 -7 29 0t29 0M0 22q14 -7 29 0t29 0M0 30q14 -7 29 0t29 0'/%3E%3C/g%3E%3Cg stroke='%233d7a58' stroke-width='2.4'%3E%3Cpath d='M20 38v152M26 36v156M32 38v152M38 40v148'/%3E%3C/g%3E%3Cpath d='M16 112q13 -8 26 0M16 118q13 -8 26 0' stroke='%23f7f5ef' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 210px,
+ repeating-linear-gradient(90deg,#fdfcf9 0 4px,#d3cfc6 4px 5px);box-shadow:4px 0 16px #0003}
+.alveo .sobre{padding-right:var(--g)}
+.alveo h2{color:#fff}
+.lema{font-size:clamp(22px,2.5vw,36px);font-weight:300;line-height:1.4;max-width:20em;margin-top:.9em}
+.libro{position:relative;z-index:2;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(56px,12vh,130px);padding:20px var(--g) 44px 0;scrollbar-width:none;scroll-padding-left:0}
+.libro::-webkit-scrollbar{display:none}
+.libro{gap:clamp(24px,4vw,64px);--h:min(62vh,50vw)}
+.pliego,.escena{flex:none;height:var(--h);scroll-snap-align:center;box-shadow:0 14px 34px #0002}
+.pliego{aspect-ratio:297/203;overflow:hidden}
+.pliego>div{position:relative;height:100%;aspect-ratio:297/203;background:linear-gradient(90deg,#0000 44%,#0001 49%,#0002 49.9%,#0001 50.4%,#0000 56%),#fbfaf7}
+.pliego img{position:absolute;height:auto}
+.pliego p{position:absolute;left:50%;top:44%;width:50%;transform:translateY(-50%);text-align:center;font:400 calc(var(--h)*.0305)/1.55 Garamond,"EB Garamond",Georgia,serif;color:#55554f;white-space:nowrap}
+.escena{width:auto;object-fit:cover}
+.pasa{display:flex;gap:6px;margin-left:-10px;position:relative;z-index:2}
+.pasa button{width:48px;height:48px;display:grid;place-items:center;transition:opacity .3s}.pasa button:disabled{opacity:.25}
+.pasa svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1}
+.prosa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px clamp(32px,6vw,110px);margin-top:clamp(48px,9vh,96px);font-size:19px}
+.prosa p+p{margin-top:1em}
+.video{display:inline-flex;align-items:center;gap:20px;margin-top:clamp(44px,8vh,80px);color:#fff;font-size:clamp(27px,3.3vw,48px);font-weight:300;line-height:1.15;text-decoration:none}
+.video span{padding-bottom:6px;background:linear-gradient(#2c5f43,#2c5f43) 0 100%/100% 2px no-repeat}
+.video svg{flex:none;width:1.7em;height:1.7em;fill:none;stroke:#fff;stroke-width:1.4;transition:background .4s;border-radius:50%}.video path{fill:#fff}.video:hover svg{background:#2c5f43}
+@media(max-width:700px){.libro{--h:106vw;align-items:center;gap:18px}
+.pliego.uno{aspect-ratio:148.5/203}.pliego.d>div{margin-left:-100%;width:200%}
+.pliego.dos2{height:57vw}.escena{width:84vw;height:auto}
+.pliego p{font-size:3.35vw}}
+</style>
+<section class="alveo" id="alveo">
+  <canvas id="cauce" aria-hidden="true"></canvas>
+  <div class="lomo" aria-hidden="true"></div>
+  <div class="sobre">
+    <h2>Álveo</h2>
+    <p class="lema">Un viaje al pasado para recuperar el propio presente.</p>
+  </div>
+  <i data-h style="left:62%;top:3%"></i><i data-h style="left:84%;top:14%"></i>
+  <div class="libro" tabindex="0" role="region" aria-label="Páginas del fotolibro. Pasan de lado.">
+    <img class="escena" src="alveo/portada.jpg" width="1600" height="900" alt="La maqueta de Álveo sobre una mesa de madera: cubierta de cartón gris con un árbol de luz">
+    <img class="escena" src="alveo/lomo.jpg" width="1600" height="900" alt="El lomo de la maqueta, cosido a la vista con hilo verde y blanco">
+    <div class="pliego dos2"><div><img src="alveo/nervadura.jpg" alt="Cuerpo en movimiento tras los nervios de una hoja" style="left:38.2%;top:20.7%;width:55.6%"></div></div>
+    <div class="pliego uno i"><div><img src="alveo/mano.jpg" alt="Una mano en alto sostiene una hoja" style="left:11.7%;top:17.6%;width:29.2%"></div></div>
+    <div class="pliego dos2"><div><img src="alveo/grieta.jpg" alt="Una grieta en la piedra" style="left:8.2%;top:29.1%;width:38.9%"><img src="alveo/espalda.jpg" alt="Una espalda abrazada con un liquen sobre la piel" style="left:54.1%;top:27.5%;width:42.4%"></div></div>
+    <img class="escena" src="alveo/piedra.jpg" width="1600" height="900" alt="Doble página: una piedra cubierta de musgo en un campo con niebla">
+    <div class="pliego dos2"><div><img src="alveo/tronco.jpg" alt="El tronco herido de un árbol" style="left:19.1%;top:18.2%;width:13.0%"><img src="alveo/pelo.jpg" alt="Una melena oscura entre helechos" style="left:65.5%;top:33.4%;width:15.0%"></div></div>
+    <img class="escena" src="alveo/manos.jpg" width="1600" height="900" alt="Doble página: dos manos enredadas en hilo, unidas a dos hojas">
+    <img class="escena" src="alveo/mujer-hoja.jpg" width="1600" height="900" alt="Doble página: una mujer dentro de una hoja calada, en un paisaje con niebla">
+    <div class="pliego uno d"><div><img src="alveo/cuerpo-hoja.jpg" alt="Una mujer de espaldas tras una hoja calada" style="left:52.4%;top:3.9%;width:40.2%"></div></div>
+    <div class="pliego dos2"><div><img src="alveo/rama.jpg" alt="Una rama desnuda" style="left:6.6%;top:28.9%;width:38.7%"><img src="alveo/niebla.jpg" alt="Una figura abre los brazos en la niebla" style="left:52.8%;top:28.6%;width:42.0%"></div></div>
+    <div class="pliego uno d"><div><img src="alveo/aves.jpg" alt="Aves en un cielo casi blanco" style="left:63.8%;top:26.2%;width:18.2%"></div></div>
+  </div>
+  <div class="sobre">
+    <div class="pasa"><button id="ant" aria-label="Páginas anteriores"><svg viewBox="0 0 28 28"><path d="M26 14H3M10 7l-7 7 7 7"/></svg></button><button id="sig" aria-label="Páginas siguientes"><svg viewBox="0 0 28 28"><path d="M2 14h23M18 7l7 7-7 7"/></svg></button></div>
+  </div>
+  <i data-h style="left:98%;top:70%"></i>
+</section>
+
+<style>
+.dentro{position:relative;background:#f7f6f3}
+.cita{position:relative;min-height:150vh;margin:0;padding:0 var(--g)}
+.cita>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.cita svg{display:block;width:100%;overflow:visible}
+.cita text{font-family:Jost,sans-serif;font-weight:300;fill:var(--hilo);stroke:var(--hilo);stroke-linejoin:round;stroke-linecap:round}
+.cita .cabo{fill:none;stroke:var(--hilo);stroke-width:1.3;stroke-linecap:round}
+.cita figcaption{color:var(--gris);text-align:right;padding-right:12vw}
+.poema{position:relative;height:640vh}
+.poema .mesa{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.poema canvas{position:absolute;inset:0;width:100%;height:100%}
+.poema ol{list-style:none;margin:0;padding:0;position:absolute;left:max(var(--g),7vw);top:50%;transform:translateY(-50%);font:400 min(2.55vh,1.62vw)/1.5 Garamond,"EB Garamond",Georgia,serif}
+.poema li{white-space:nowrap}.poema li.e{margin-top:1.15em}
+@media(max-width:760px){.poema ol{left:20px;font-size:min(3.75vw,2.3vh)}}
+@media(prefers-reduced-motion:reduce){.poema{height:auto}.cita{min-height:0}}
+</style>
+<section class="dentro" aria-label="El poema de Álveo">
+  <figure class="cita"><div>
+    <svg role="img" aria-label="Mientras se niegue el dolor originado por las heridas, alguien […] pagará el precio."></svg>
+    <figcaption>Alice Miller</figcaption>
+  </div></figure>
+  <div class="poema"><div class="mesa"><canvas aria-hidden="true"></canvas><ol>
+    <li>Soy mi padre. Soy mi madre. Soy mi abuela.</li><li>Soy la ira de una vara de olivo.</li><li>Soy la furia, el vendaval.</li>
+    <li class="e">Silba el tiempo entre la niebla inerme</li><li>bajo las grietas mudas de la inconsciencia</li>
+    <li class="e">Huérfano el ahora se extiende sobre el cuerpo exhausto,</li><li>el viento detenido ante el cauce que sostiene una palabra</li>
+    <li class="e">La vida, que arrebata y zarandea</li><li>la fuerza tras los diques destruidos</li>
+    <li class="e">Entre las ruinas de la certeza inhabitada</li><li>con la ternura agazapada entre el derrumbe</li><li>qué me queda en este salvaje instante,</li><li>ser el viento, el huracán</li><li>Ser el álveo, el manantial</li>
+    <li class="e">Y suspendida en el hilo de aquella afilada intemperie</li><li>inspiro para tenerme</li><li>expiro para soltarte</li>
+    <li class="e">Yo fui la furia,</li><li>el vendaval</li>
+  </ol></div><i data-h style="left:98%;top:30%"></i><i data-h id="borde" style="left:97%"></i><i data-h id="tallo"></i></div>
+</section>
+
+<section class="alveo fin">
+  <i data-h style="left:97%;top:60px"></i>
+  <div class="lomo" aria-hidden="true"></div>
+  <div class="sobre">
+    <div class="prosa">
+      <div><p>Hilos empezó como un trabajo expositivo. Después pasaron cosas importantes en mi vida y supe que no estaba terminado. El libro me permitió llegar a una profundidad que aún no había alcanzado. Escribí los poemas mientras lo construía: son las fases de una rotura.</p><p>El lomo va cosido a la vista, para que se vea el interior. Habla de las heridas y de los hilos que las cosen.</p></div>
+      <div><p>Construí la maqueta en el curso de fotolibros de La Máquina, con la tutoría de Rosa Isabel Vázquez y la mirada de Ricardo Cases, David Jiménez, José Quintanilla y Ramón Pez.</p><p>Es una maqueta única, todavía sin editar. Busca editorial.</p></div>
+    </div>
+    <a class="video" href="https://www.youtube.com/watch?v=rLeBxRryo_8&amp;t=53s"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="M24 19l18 11-18 11z"/></svg><span>Ver la maqueta en vídeo</span></a>
+  </div>
+  <i data-h style="left:98%;top:40%"></i><i data-h style="left:98%;top:92%"></i>
+</section>
+
+<style>
+.yo{position:relative;overflow-x:clip;padding:clamp(90px,18vh,190px) var(--g);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,100px);align-items:center;background:var(--papel)}
+.retrato{position:relative;justify-self:center;width:min(100%,430px,50vh);aspect-ratio:1000/1400;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y}
+.retrato canvas{position:absolute;left:-45%;top:-18%;width:190%;height:136%;pointer-events:none}
+.retrato:focus-visible{outline:1px solid var(--hilo);outline-offset:18px}
+.yo p{font-size:clamp(20px,1.8vw,25px);font-weight:300;line-height:1.5;max-width:27em}
+.yo h3{margin:48px 0 8px}.yo li{color:var(--gris);padding:3px 0}
+footer{position:relative;background:var(--papel);padding:clamp(60px,14vh,150px) var(--g) 28px}
+.mail{position:relative;display:inline-block;font-size:clamp(29px,6.4vw,92px);font-weight:200;line-height:1.15;letter-spacing:-.02em;text-decoration:none}
+footer nav{position:relative;z-index:2;flex-wrap:wrap;gap:4px 32px;margin-top:44px}
+footer small{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(60px,12vh,120px);font-size:15px;color:var(--gris)}
+@media(max-width:760px){.yo{grid-template-columns:minmax(0,1fr)}.retrato{width:min(68vw,300px)}}
+</style>
+<section class="yo" id="silvia">
+  <button class="retrato sobre" aria-pressed="false" aria-label="Retrato de Silvia Mau junto a su cámara, impreso en una hoja. Pulsa para deshacer la hoja y volver a unirla"><canvas></canvas><i data-h style="left:50%;top:1.5%"></i><i data-h style="left:50.5%;top:50%"></i><i data-h id="peciolo" style="left:50%;top:99%"></i></button>
+  <div class="sobre">
+    <p>Fotografío el cuerpo, la naturaleza y lo que tienen en común.</p>
+    <h3>Exposiciones</h3>
+    <ul><li>Diversas, festival Las Presentes. La Siberia extremeña, 2021–2022</li><li>El Poso, colectiva comisariada por Rosa Isabel Vázquez. Madrid, 2020</li><li>Hotel Virrey, individual. Arnedo, 2013</li><li>Espacio Platea, individual. La Rioja, 2012</li></ul>
+  </div>
+  </section>
+</main>
 <footer id="contacto">
-  <h2 style="font-size:19px;font-weight:400;margin-bottom:14px">Contacto</h2>
-  <a class="mail" href="mailto:info@silviamau.es">info@silviamau.es</a>
-  <div class="redes"><a href="https://www.instagram.com/silviamaufoto/">Instagram</a><a href="https://www.linkedin.com/in/silviamaufoto/">LinkedIn</a><a href="https://www.facebook.com/SilviaMauFoto/">Facebook</a><a href="https://x.com/silviamaufoto">X</a></div>
+  <a class="mail sobre" href="mailto:info@silviamau.es">info@silviamau.es<i data-h data-r style="left:100%;top:100%"></i><i data-h data-r style="left:50%;top:103%"></i><i data-h data-r style="left:0;top:100%"></i></a>
+  <nav aria-label="Redes"><a href="https://www.instagram.com/silviamaufoto/">Instagram</a><a href="https://www.linkedin.com/in/silviamaufoto/">LinkedIn</a><a href="https://www.facebook.com/SilviaMauFoto/">Facebook</a><a href="https://x.com/silviamaufoto">X</a></nav>
   <small>© 2026 Silvia Mau <a href="aviso-legal.html">Aviso legal</a> <a href="privacidad.html">Privacidad</a></small>
 </footer>
 
-<style>
-dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--f,#fff);color:var(--t,var(--tinta))}
-dialog[open]{display:grid;grid-template-rows:64px minmax(0,1fr) 64px}
-dialog img{width:100%;height:100%;object-fit:contain;padding:0 16px}
-dialog div{display:flex;justify-content:space-between;align-items:center;padding:0 20px}
-dialog button{width:48px;height:48px;display:grid;place-items:center}
-</style>
-<dialog id="visor" aria-label="Fotografía ampliada">
-  <div><span id="vt"></span><button id="vx" aria-label="Cerrar"><svg viewBox="0 0 28 28"><path d="M6 6l16 16M22 6L6 22"/></svg></button></div>
-  <img id="vi" alt="">
-  <div><button id="va" aria-label="Foto anterior"><svg viewBox="0 0 28 28"><path d="M26 14H3M10 7l-7 7 7 7"/></svg></button><span id="vc"></span><button id="vs" aria-label="Foto siguiente"><svg viewBox="0 0 28 28"><path d="M2 14h23M18 7l7 7-7 7"/></svg></button></div>
-</dialog>
-
+<script src="nervios.js"></script>
+<script src="retrato.js"></script>
 <script>
 {
-// Para cambiar títulos, fondos o descripciones de las fotos, edita esta lista.
-// f = color de fondo, t = color del texto, tira = las fotos pasan de lado
-const series=[
- {n:'Hilos',k:'hilos',f:'#eceef1',a:['Retrato antiguo con una hoja en forma de rostro','Cuerpo en movimiento tras una hoja perforada','Figura envuelta en tela blanca en la niebla','Retrato de una pareja con una hoja en primer plano','Hoja seca casi transparente sobre blanco']},
- {n:'Artes',k:'artes',f:'#151515',t:'#ededeb',tira:1,a:['Retrato de un hombre con camisa de cuadros','Mujer y hombre junto a una mesa en una sala vacía','Retrato de una mujer con jersey morado','Mujer al fondo de un pasillo','Tres mujeres en escena']}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
-const $=(s,r=document)=>r.querySelector(s);
-const fotos=g=>g.a.map((a,i)=>`<button data-i="${i}" aria-label="Ampliar: ${a}"><img src="imagenes/${g.k}-${i+1}.jpg" alt="${a}"></button>`).join('');
-const flechas='<div class="fl"><button class="an" aria-label="Fotos anteriores"><svg viewBox="0 0 28 28"><path d="M26 14H3M10 7l-7 7 7 7"/></svg></button><button class="si" aria-label="Fotos siguientes"><svg viewBox="0 0 28 28"><path d="M2 14h23M18 7l7 7-7 7"/></svg></button></div>';
-
-$('#series').innerHTML=series.map((p,i)=>`<section class="pr" id="${p.k}" data-p="${i}" style="--f:${p.f};${p.t?`--t:${p.t}`:''}"><div class="cab"><h2>${p.n}</h2>${p.tira?flechas:''}</div><div class="${p.tira?'tira':'serie'}">${fotos(p)}</div></section>`).join('');
-
-document.querySelectorAll('.tira').forEach(t=>{
- const c=t.closest('.pr'),an=$('.an',c),si=$('.si',c);
- const paso=d=>t.scrollBy({left:d*(t.children[1].offsetLeft-t.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
- const ver=()=>{an.disabled=t.scrollLeft<4;si.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-4};
- an.onclick=()=>paso(-1);si.onclick=()=>paso(1);
- t.addEventListener('scroll',ver,{passive:true});t.addEventListener('load',ver,true);addEventListener('resize',ver);ver();
+// ---------- fotografías con detalle ----------
+// En cada <figure>: data-n = número de foto, data-x y data-y = punto del detalle (0 a 1), data-z = aumento
+const txt=['Un retrato antiguo impreso en los nervios de una hoja.','La hoja perforada, sobre el pecho.','Una venda, y las manos que la sostienen.','El mismo rostro, entre los dos.','Lo que queda cuando la hoja se va.'];
+const alts=['Retrato antiguo desenfocado y, delante, un rostro impreso en una hoja','Cuerpo en movimiento tras una hoja perforada','Figura envuelta en tela blanca en la niebla','Retrato de una pareja con una hoja en primer plano','Hoja seca casi transparente sobre blanco'];
+$$('.foto').forEach(f=>{
+ const {n,x,y,z}=f.dataset,m=.5/z,cx=lim(+x,m,1-m),cy=lim(+y,m,1-m);
+ f.insertAdjacentHTML('beforeend',`<button aria-expanded="false" aria-label="${alts[n-1]}. Ver el detalle"><img src="obra/hilos-${n}.jpg" width="1190" height="790" alt=""><span class="nudo" style="--x:${x*100}%;--y:${y*100}%"></span></button><figcaption>${txt[n-1]}</figcaption>`);
+ const b=$('button',f),im=$('img',f);
+ b.onclick=()=>{const a=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',a);im.style.transform=a?`scale(${z}) translate(${(.5-cx)*100}%,${(.5-cy)*100}%)`:''};
+ b.onkeydown=e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true')b.click()};
 });
 
-const v=$('#visor');let g,n;
-const pon=i=>{n=(i+5)%5;$('#vi').src=`imagenes/${g.k}-${n+1}.jpg`;$('#vi').alt=g.a[n];$('#vt').textContent=g.n;$('#vc').textContent=`${n+1} de 5`};
-document.addEventListener('click',e=>{const b=e.target.closest('.pr [data-i]');if(!b)return;g=series[b.closest('.pr').dataset.p];
- v.style.setProperty('--f',g.f||'#fff');v.style.setProperty('--t',g.t||'#1d1e20');pon(+b.dataset.i);v.showModal()});
-$('#vx').onclick=()=>v.close();$('#va').onclick=()=>pon(n-1);$('#vs').onclick=()=>pon(n+1);
-v.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pon(n+1);if(e.key==='ArrowLeft')pon(n-1)});
-let x0;v.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-v.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)pon(n+(d<0?1:-1))});
+// ---------- nervios ----------
+function lamina(cv,{tinta,luz,girar}){
+ const caja=cv.parentElement,cx=cv.getContext('2d'),capa=[0,1].map(()=>document.createElement('canvas'));
+ const pasos=[...caja.querySelectorAll('.paso')];
+ let W,H,D,hecho=-1,px=-1e4,py=-1e4,tx=0,ty=0,vivo=false,pend=false;
+ const traza=(c,p,color,fino,g)=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
+  const e=Math.max(W/780,H/1020)*D;x.translate(W*D/2,H*D/2);if(girar)x.rotate(girar);x.scale(e,e);x.translate(-500,-720);x.strokeStyle=color;x.lineCap='round';
+  x.globalAlpha=fino;x.lineWidth=.7;x.beginPath();for(const m of MALLA)if(m[4]<=p){x.moveTo(m[0],m[1]);x.lineTo(m[2],m[3])}x.stroke();
+  x.globalAlpha=1;const G={};for(const v of NERVIOS)if(v[5]<=p)(G[v[4]]??=[]).push(v);
+  for(const k in G){x.lineWidth=k*g;x.beginPath();for(const v of G[k]){x.moveTo(v[0],v[1]);x.lineTo(v[2],v[3])}x.stroke()}};
+ const mide=()=>{W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,1.75);for(const c of [cv,...capa]){c.width=W*D;c.height=H*D}hecho=-1;pide()};
+ const pinta=()=>{pend=false;const r=caja.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
+  const p=quieto||girar?100:Math.round(lim((innerHeight*.9-r.top)/(innerHeight*1.7))*50)*2;
+  if(p!==hecho){hecho=p;traza(capa[0],p,tinta,.55,1);traza(capa[1],p,luz,.9,1.25)}
+  if(!vivo){const m=pasos.reduce((a,e)=>{const q=e.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-innerHeight/2);return d<a[0]?[d,e]:a},[1e9])[1];
+   tx=W*(W<700?.5+.25*Math.sin(scrollY/300):m&&m.classList.contains('d')?.27:.72);ty=H*(W<700?.84:.5+.12*Math.cos(scrollY/410))}
+  px=px<-9e3?tx:px+(tx-px)*.12;py=py<-9e3?ty:py+(ty-py)*.12;
+  cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='source-over';cx.clearRect(0,0,cv.width,cv.height);
+  const R=Math.min(Math.max(W,H)*.34,430)*D,g=cx.createRadialGradient(px*D,py*D,0,px*D,py*D,R);g.addColorStop(0,'#000');g.addColorStop(.45,'#000a');g.addColorStop(1,'#0000');
+  cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);cx.globalCompositeOperation='source-in';cx.drawImage(capa[1],0,0);cx.globalCompositeOperation='source-over';cx.drawImage(capa[0],0,0);
+  if(Math.abs(tx-px)+Math.abs(ty-py)>.6&&!quieto)pide()};
+ const pide=()=>{if(!pend){pend=true;requestAnimationFrame(pinta)}};
+ caja.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=cv.getBoundingClientRect();vivo=true;tx=e.clientX-r.left;ty=e.clientY-r.top;pide()});
+ caja.addEventListener('pointerleave',()=>{vivo=false;pide()});
+ addEventListener('scroll',pide,{passive:true});new ResizeObserver(mide).observe(cv);
+}
+lamina($('#nervios'),{tinta:'#a9adb322',luz:'#7a5136'});
+lamina($('#cauce'),{tinta:'#ffffff2e',luz:'#ffffff',girar:Math.PI});
+
+// ---------- el hilo que cose la página ----------
+const svg=$('#hilo'),hilo=$('path',svg),cost=$('.costura svg');let largo=0,tabla=[];
+function cose(){
+ const B=document.body.getBoundingClientRect(),W=B.width,H=B.height;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const P=$$('i[data-h]').map(e=>{const r=e.getBoundingClientRect(),d=e.hasAttribute('data-r');return [d?r.left-B.left:lim(r.left-B.left,10,W-10),r.top-B.top,d]});
+ let d=`M${P[0][0]} ${P[0][1]}`;
+ for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=c[2]&&b[2]?.05:.2;
+  d+=`C${b[0]+(c[0]-a[0])*k} ${b[1]+(c[1]-a[1])*k} ${c[0]-(e[0]-b[0])*k} ${c[1]-(e[1]-b[1])*k} ${c[0]} ${c[1]}`}
+ hilo.setAttribute('d',d);largo=hilo.getTotalLength();hilo.style.strokeDasharray=largo;tabla=[];let my=0;
+ for(let i=0;i<=400;i++){const q=hilo.getPointAtLength(largo*i/400);my=Math.max(my,q.y);tabla.push(my)}
+ // puntadas de la unión entre Hilos y Álveo
+ const n=Math.round(W/46);cost.setAttribute('viewBox',`0 0 ${W} 120`);cost.innerHTML='<path d="'+Array.from({length:n},(_,i)=>{const x=(i+.5)*W/n,s=((i*37)%11)-5;return `M${x-9+s} ${30+((i*53)%13)}L${x+9+s} ${90-((i*29)%13)}`}).join('')+'"/>';
+ tira();
+}
+function tira(){
+ const y=scrollY+innerHeight*(.62+.38*lim((scrollY+innerHeight-document.body.scrollHeight+500)/500));let i=tabla.findIndex(t=>t>y);if(i<0)i=400;
+ hilo.style.strokeDashoffset=quieto?0:largo*(1-i/400);
+}
+hilo.style.transition='stroke-dashoffset .7s ease-out';
+addEventListener('scroll',tira,{passive:true});new ResizeObserver(cose).observe(document.body);document.fonts?.ready.then(cose);
+
+// ---------- la cita, hecha de hilo ----------
+const cita=$('.cita'),cs=$('svg',cita),palabras='«Mientras se niegue el dolor originado por las heridas, alguien […] pagará el precio.»'.split(' ');let piezas=[],cabos=[];
+function hila(){
+ const W=cs.clientWidth;if(!W)return;const F=lim(W*.068,30,92),H=F*1.28,NS='http://www.w3.org/2000/svg';cs.innerHTML='';piezas=[];cabos=[];let x=0,y=F,fin=[];
+ for(const w of palabras){const t=document.createElementNS(NS,'text');t.textContent=w;t.setAttribute('font-size',F);cs.append(t);const l=t.getComputedTextLength();
+  if(x+l>W*.96){fin.push([x-F*.3,y]);x=0;y+=H}t.setAttribute('x',x);t.setAttribute('y',y);t.style.strokeWidth=F*.017;x+=l+F*.27;piezas.push(t)}
+ fin.push([x-F*.3,y]);cs.setAttribute('viewBox',`0 0 ${W} ${y+F*.5}`);cs.style.height=y+F*.5+'px';
+ // un solo cabo une el final de cada línea con el principio de la siguiente
+ for(let i=0;i<fin.length-1;i++){const [a,b]=fin[i],p=document.createElementNS(NS,'path');p.setAttribute('class','cabo');
+  p.setAttribute('d',`M${a} ${b}C${a+F*1.3} ${b+F*.1} ${a+F*.5} ${b+F*.42} ${a-F} ${b+F*.36}S${F*2} ${b+F*.2} ${-F*.25} ${b+F*.42}S${-F*.3} ${b+H-F*.1} ${F*.02} ${b+H}`);cs.prepend(p);const l=p.getTotalLength();p.style.strokeDasharray=l;cabos.push([p,l])}
+ teje();
+}
+function teje(){
+ const r=cita.getBoundingClientRect(),q=(innerHeight*.75-r.top)/(r.height*.72),n=piezas.length,S=parseFloat(piezas[0]?.getAttribute('font-size')||40)*3.2;
+ const v=quieto?.7:q; // 0 a .6 se teje, .85 a 1.25 se deshace
+ piezas.forEach((t,i)=>{const a=lim((v-i/n*.42)/.2),z=lim((v-.92-i/n*.2)/.2);t.style.strokeDasharray=S;t.style.strokeDashoffset=z>0?-S*z:S*(1-a);t.style.fillOpacity=lim((a-.72)/.28)*(1-lim(z*3));t.style.opacity=a>.02?1-lim((z-.7)/.25):0});
+ cabos.forEach(([p,l],i)=>{const a=lim((v-(i+.7)/cabos.length*.42)/.16),z=lim((v-.95)/.35);p.style.strokeDashoffset=z>0?-l*z:l*(1-a);p.style.opacity=a>0&&z<1?1:0});
+}
+addEventListener('scroll',()=>requestAnimationFrame(teje),{passive:true});new ResizeObserver(hila).observe(cs.parentElement);document.fonts?.ready.then(hila);
+
+// ---------- el poema que se vuelve hoja ----------
+{
+ const caja=$('.poema'),cv=$('canvas',caja),cx=cv.getContext('2d'),ver=$$('li',caja),tallo=$('#tallo');
+ const seg=[...NERVIOS.map(n=>[n[0],n[1],n[2],n[3],n[4],n[5]]),...MALLA.map(m=>[m[0],m[1],m[2],m[3],.55,m[4]+3])].sort((a,b)=>a[5]-b[5]);
+ let W,H,D,G=[],pend=false,listo=false;
+ const az=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+ function prepara(){
+  W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;
+  const ch=W<=760,e=ch?Math.min(W*1.05/1000,H*.96/1400):Math.min(H*.93/1400,W*.44/1000),X=(ch?W*.5:W*.755)-500*e,Y=H*.5-705*e;
+  tallo.style.left=X+500*e+'px';$('#borde').style.top=`calc(100% - ${H*.34}px)`;tallo.style.top=`calc(100% - ${H}px + ${Y+1390*e}px)`;
+  const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d',{willReadFrequently:true}),B=cv.getBoundingClientRect(),f=getComputedStyle(ver[0]);
+  x.font=`${f.fontSize} ${f.fontFamily}`;x.textBaseline='middle';
+  const pts=ver.map(li=>{const r=li.getBoundingClientRect(),l=r.left-B.left,t=r.top-B.top;x.clearRect(0,0,W,H);x.fillText(li.textContent,l,t+r.height/2);
+   const w=Math.ceil(x.measureText(li.textContent).width),h=Math.ceil(r.height),d=x.getImageData(Math.max(0,l|0),Math.max(0,t|0),Math.max(1,w),Math.max(1,h)),P=[];
+   for(let j=0;j<d.height;j++)for(let i=0;i<d.width;i++)if(d.data[(j*d.width+i)*4+3]>90)P.push([l+i,t+j,i/d.width]);return P.length?P:[[l,t,0]]});
+  const tot=pts.reduce((a,p)=>a+p.length,0);let k=0,ac=0;G=[];
+  pts.forEach((P,i)=>{ac+=P.length;const fin=i===pts.length-1?seg.length:Math.round(seg.length*ac/tot),g=[];
+   for(;k<fin;k++){const s=seg[k],p=P[(az()*P.length)|0];g.push([p[0],p[1],X+s[0]*e,Y+s[1]*e,X+s[2]*e,Y+s[3]*e,Math.max(.45,s[4]*e*1.15),p[2]*.42+az()*.16,(az()-.5)*H*.3,(az()-.3)*H*.16])}G.push(g)});
+  listo=true;pide();
+ }
+ const sua=t=>t*t*t*(t*(t*6-15)+10);
+ function pinta(){
+  pend=false;if(!listo)return;const r=caja.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const n=G.length,p=quieto?1:lim((-r.top-H*.25)/(r.height-H*1.45)),paso=1/(n+1.2);
+  cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);cx.lineCap='round';const quietas={},vuelo={};
+  G.forEach((g,i)=>{const q=(p-i*paso)/(paso*2.2);ver[i].style.opacity=quieto?1:1-.74*lim(q*1.7-.15);if(q<=0)return;
+   for(const a of g){const t=lim((q-a[7])/.42);if(t<=0)continue;const u=sua(t),c=Math.sin(Math.PI*u),mx=(a[2]+a[4])/2,my=(a[3]+a[5])/2,x=a[0]+(mx-a[0])*u+c*a[9],y=a[1]+(my-a[1])*u+c*a[8],l=.12+.88*u*u,dx=(a[4]-a[2])/2*l,dy=(a[5]-a[3])/2*l;
+    const k=Math.round(a[6]*4)/4||.5;((t<1?vuelo:quietas)[k]??=[]).push(x-dx,y-dy,x+dx,y+dy)}});
+  for(const [M,col] of [[quietas,'#6d4a33'],[vuelo,'#3d7a58']]){cx.globalAlpha=W<=760&&M===quietas?.2+.8*lim((p-.8)/.16):1;cx.strokeStyle=col;for(const k in M){cx.lineWidth=col==='#3d7a58'?Math.max(1,k):k;cx.beginPath();const m=M[k];for(let j=0;j<m.length;j+=4){cx.moveTo(m[j],m[j+1]);cx.lineTo(m[j+2],m[j+3])}cx.stroke()}}
+ }
+ const pide=()=>{if(!pend){pend=true;requestAnimationFrame(pinta)}};
+ addEventListener('scroll',pide,{passive:true});let to;new ResizeObserver(()=>{clearTimeout(to);to=setTimeout(prepara,120)}).observe(cv);document.fonts?.ready.then(prepara);
+}
+
+// ---------- el retrato: una hoja que se deshace al pasar ----------
+{
+ const bt=$('.retrato'),cv=$('canvas',bt),cx=cv.getContext('2d'),piel=new Image(),az=(()=>{let s=11;return()=>(s=(s*16807)%2147483647)/2147483647})();
+ const cel=PIEL.map(p=>{let x=0,y=0;const n=p.length/2;for(let i=0;i<p.length;i+=2){x+=p[i]/n;y+=p[i+1]/n}
+  const c=new Path2D();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();
+  return{x,y,c,t:quieto?0:1,v:.05+az()*.09,a:az()*6.28,r:(az()-.5)*5,l:70+az()*260,s:az()*6.28}});
+ // costura: un hilo suelto que entra en la hoja y termina en un nudo
+ const NU=[655,470],R=210;let esq,listo=false,W,H,D,E,px=null,py=null,suelta=false,visto=false,cerca=false,corre=false,nace=0;
+ const mide=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;E=bt.clientWidth/1000;
+  esq=document.createElement('canvas');esq.width=cv.width;esq.height=cv.height;const x=esq.getContext('2d');mundo(x);x.lineCap='round';x.strokeStyle='#6d4a33';
+  x.globalAlpha=.6;x.lineWidth=.9;x.beginPath();for(const m of MALLA){x.moveTo(m[0],m[1]);x.lineTo(m[2],m[3])}x.stroke();x.globalAlpha=1;
+  const G={};for(const v of NERVIOS)(G[v[4]]??=[]).push(v);for(const k in G){x.lineWidth=k*1.15;x.beginPath();for(const v of G[k]){x.moveTo(v[0],v[1]);x.lineTo(v[2],v[3])}x.stroke()}
+  anda()};
+ const mundo=c=>c.setTransform(E*D,0,0,E*D,.45*bt.clientWidth*D,.18*bt.clientHeight*D);
+ let pat,ant0=0;
+ function pinta(ms){
+  const dt=Math.min(3,(ms-ant0)/16.7||1);ant0=ms;const T=ms/1000;let mueve=false;
+  // sin ratón, el nudo respira: unas celdas se sueltan solas y vuelven
+  const fase=(T-nace)%5,late=!quieto&&px===null&&!suelta&&T-nace>3.2&&fase<1.5;
+  const X=late?NU[0]:px,Y=late?NU[1]:py,r=late?95:R;
+  const vuelan=[];
+  for(const c of cel){let m=suelta?1:0;if(X!==null){const d=Math.hypot(c.x-X,c.y-Y)/r;m=Math.max(m,lim(1.35-d*1.15+Math.sin(c.s)*.18))}
+   if(T-nace<(1290-c.y)/1240*1.1)m=1;
+   c.t=quieto?m:c.t+(m-c.t)*Math.min(1,(m>c.t?c.v*1.5:c.v)*dt);if(c.t<.004&&m===0)c.t=0;if(c.t>0)vuelan.push(c)}
+  mueve=vuelan.length>0;
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.clearRect(0,0,cv.width,cv.height);mundo(cx);
+  const quieta=new Path2D();for(const c of cel)if(c.t===0)quieta.addPath(c.c);
+  cx.fillStyle=pat;cx.strokeStyle=pat;cx.lineWidth=1.4;cx.fill(quieta);cx.stroke(quieta);
+  if(mueve){cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='destination-over';cx.drawImage(esq,0,0);cx.restore()}
+  else{cx.lineWidth=9;cx.lineCap='round';cx.strokeStyle='#6d4a33';cx.beginPath();cx.moveTo(502,1284);cx.quadraticCurveTo(503,1340,500,1390);cx.stroke()}
+  for(const c of vuelan){const t=c.t,u=t*t*(3-2*t),b=c.a+Math.sin(T*.6+c.s)*.25,dx=(Math.cos(b)*.75+.35)*c.l*u+Math.sin(T*1.1+c.s)*7*u,dy=(Math.sin(b)*.75-.4)*c.l*u+Math.cos(T*.9+c.s)*7*u;
+   cx.save();cx.translate(c.x+dx,c.y+dy);cx.rotate(c.r*u+Math.sin(T+c.s)*.2*u);const k=1-.35*u;cx.scale(k,k*(1-.5*u*Math.abs(Math.sin(T*.8+c.s))));cx.translate(-c.x,-c.y);cx.globalAlpha=1-.45*u;cx.fill(c.c);cx.restore()}
+  // el hilo: puntadas sobre la hoja y un cabo suelto que se mece
+  cx.globalAlpha=1;cx.strokeStyle='#3d7a58';cx.lineCap='round';cx.lineWidth=1.7/E;const w=quieto?0:Math.sin(T*1.3)*16,w2=quieto?0:Math.cos(T*.9)*12;
+  cx.beginPath();cx.moveTo(NU[0],NU[1]);cx.bezierCurveTo(NU[0]+110,NU[1]-90+w,NU[0]+230,NU[1]+30+w2,NU[0]+330,NU[1]-70);cx.bezierCurveTo(NU[0]+430,NU[1]-170-w2,NU[0]+520,NU[1]-60+w,NU[0]+640,NU[1]-130+w2);cx.stroke();
+  const p=quieto?.5:(T%2.4)/2.4;cx.fillStyle='#3d7a58';cx.beginPath();cx.arc(NU[0],NU[1],5.2/E,0,7);cx.fill();
+  if(px===null&&!suelta){cx.globalAlpha=(1-p)*.8;cx.lineWidth=1.2/E;cx.beginPath();cx.arc(NU[0],NU[1],(6+p*22)/E,0,7);cx.stroke()}
+  if(cerca&&!quieto)requestAnimationFrame(pinta);else corre=false;
+ }
+ const anda=()=>{if(!listo||!E||corre)return;corre=true;requestAnimationFrame(pinta)};
+ piel.onload=()=>{pat=cx.createPattern(piel,'no-repeat');listo=true;anda()};piel.src='obra/silvia-piel.webp';
+ new ResizeObserver(mide).observe(cv);
+ new IntersectionObserver(([e])=>{cerca=e.isIntersecting;if(e.intersectionRatio>.35&&!visto){visto=true;nace=performance.now()/1000}if(cerca)anda()},{threshold:[0,.35]}).observe(bt);
+ const en=e=>{const r=bt.getBoundingClientRect();px=(e.clientX-r.left)/E;py=(e.clientY-r.top)/E;anda()},fuera=()=>{px=py=null;anda()};
+ bt.addEventListener('pointermove',en);bt.addEventListener('pointerdown',en);for(const k of ['pointerleave','pointercancel'])bt.addEventListener(k,fuera);
+ bt.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')fuera()});
+ bt.addEventListener('click',()=>{suelta=!suelta;bt.setAttribute('aria-pressed',suelta);anda()});
+}
+
+// ---------- el libro ----------
+const lib=$('.libro'),ant=$('#ant'),sig=$('#sig');
+const pasa=s=>{const m=lib.scrollLeft+lib.clientWidth/2,C=[...lib.children].map(e=>e.offsetLeft-lib.offsetLeft+e.offsetWidth/2);let i=C.reduce((a,x,j)=>Math.abs(x-m)<Math.abs(C[a]-m)?j:a,0);i=lim(i+s,0,C.length-1);lib.scrollTo({left:C[i]-lib.clientWidth/2,behavior:quieto?'auto':'smooth'})};
+const ve=()=>{ant.disabled=lib.scrollLeft<6;sig.disabled=lib.scrollLeft+lib.clientWidth>lib.scrollWidth-6};
+ant.onclick=()=>pasa(-1);sig.onclick=()=>pasa(1);lib.addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);lib.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pasa(d)}});ve();
 }
 </script>
 </body>
