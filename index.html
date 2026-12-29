@@ -216,21 +216,23 @@ i[data-h]{position:absolute;width:0;height:0}
 
 <style>
 .yo{position:relative;overflow-x:clip;padding:clamp(90px,18vh,190px) var(--g);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,100px);align-items:center;background:var(--papel)}
-.retrato{position:relative;justify-self:center;width:min(100%,430px,50vh);aspect-ratio:1000/1400;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y}
-.retrato canvas{position:absolute;left:-45%;top:-18%;width:190%;height:136%;pointer-events:none}
+.retrato{position:relative;justify-self:center;width:min(100%,540px,66vh);aspect-ratio:1200/1300;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y}
+.retrato canvas{position:absolute;left:-35%;top:-20%;width:170%;height:140%;pointer-events:none}
 .retrato:focus-visible{outline:1px solid var(--hilo);outline-offset:18px}
 .yo p{font-size:clamp(20px,1.8vw,25px);font-weight:300;line-height:1.5;max-width:27em}
+.yo .lema-yo{font-size:clamp(27px,2.9vw,44px);font-weight:200;line-height:1.24;letter-spacing:-.01em;max-width:16em;text-wrap:balance;margin-bottom:.5em}
+.orilla{left:92%;top:calc(100% + 50px)}
 .yo h3{margin:48px 0 8px}.yo li{color:var(--gris);padding:3px 0}
 footer{position:relative;background:var(--papel);padding:clamp(60px,14vh,150px) var(--g) 28px}
 .mail{position:relative;display:inline-block;font-size:clamp(29px,6.4vw,92px);font-weight:200;line-height:1.15;letter-spacing:-.02em;text-decoration:none}
 footer nav{position:relative;z-index:2;flex-wrap:wrap;gap:4px 32px;margin-top:44px}
 footer small{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(60px,12vh,120px);font-size:15px;color:var(--gris)}
-@media(max-width:760px){.yo{grid-template-columns:minmax(0,1fr)}.retrato{width:min(68vw,300px)}}
+@media(max-width:760px){.yo{grid-template-columns:minmax(0,1fr)}.retrato{width:min(82vw,370px)}.orilla{left:calc(100% + 9px);top:6px}.yo{row-gap:56px}}
 </style>
 <section class="yo" id="silvia">
-  <button class="retrato sobre" aria-pressed="false" aria-label="Retrato de Silvia Mau junto a su cámara, impreso en una hoja. Pulsa para deshacer la hoja y volver a unirla"><canvas></canvas><i data-h style="left:50%;top:1.5%"></i><i data-h style="left:50.5%;top:50%"></i><i data-h id="peciolo" style="left:50%;top:99%"></i></button>
+  <button class="retrato sobre" aria-pressed="false" aria-label="Retrato de Silvia Mau junto a su cámara, impreso en una hoja de monstera. Pulsa para deshacer la hoja y volver a unirla"><canvas></canvas><i data-h style="left:55%;top:-7%"></i><i data-h style="left:49%;top:15.5%"></i><i data-h style="left:51.5%;top:55%"></i><i data-h style="left:52%;top:96%"></i></button>
   <div class="sobre">
-    <p>Fotografío el cuerpo, la naturaleza y lo que tienen en común.</p>
+    <i data-h class="orilla"></i><p class="lema-yo">Fotografío un cuerpo<br>y aparece el bosque.<br>Fotografío el bosque<br>y aparece un cuerpo.</p><p>Es la misma piel.</p>
     <h3>Exposiciones</h3>
     <ul><li>Diversas, festival Las Presentes. La Siberia extremeña, 2021–2022</li><li>El Poso, colectiva comisariada por Rosa Isabel Vázquez. Madrid, 2020</li><li>Hotel Virrey, individual. Arnedo, 2013</li><li>Espacio Platea, individual. La Rioja, 2012</li></ul>
   </div>
@@ -243,7 +245,7 @@ footer small{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 28p
 </footer>
 
 <script src="nervios.js"></script>
-<script src="retrato.js"></script>
+<script src="retrato.js?v=2"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -373,13 +375,13 @@ addEventListener('scroll',()=>requestAnimationFrame(teje),{passive:true});new Re
   const c=new Path2D();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();
   return{x,y,c,t:quieto?0:1,v:.05+az()*.09,a:az()*6.28,r:(az()-.5)*5,l:70+az()*260,s:az()*6.28}});
  // costura: un hilo suelto que entra en la hoja y termina en un nudo
- const NU=[655,470],R=210;let esq,listo=false,W,H,D,E,px=null,py=null,suelta=false,visto=false,cerca=false,corre=false,nace=0;
- const mide=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;E=bt.clientWidth/1000;
+ const NU=[818,236],R=225;let esq,listo=false,W,H,D,E,px=null,py=null,suelta=false,visto=false,cerca=false,corre=false,nace=0;
+ const mide=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;E=bt.clientWidth/1200;
   esq=document.createElement('canvas');esq.width=cv.width;esq.height=cv.height;const x=esq.getContext('2d');mundo(x);x.lineCap='round';x.strokeStyle='#6d4a33';
-  x.globalAlpha=.6;x.lineWidth=.9;x.beginPath();for(const m of MALLA){x.moveTo(m[0],m[1]);x.lineTo(m[2],m[3])}x.stroke();x.globalAlpha=1;
-  const G={};for(const v of NERVIOS)(G[v[4]]??=[]).push(v);for(const k in G){x.lineWidth=k*1.15;x.beginPath();for(const v of G[k]){x.moveTo(v[0],v[1]);x.lineTo(v[2],v[3])}x.stroke()}
+  x.globalAlpha=.6;x.lineWidth=.9;x.beginPath();for(const m of RED){x.moveTo(m[0],m[1]);x.lineTo(m[2],m[3])}x.stroke();x.globalAlpha=1;
+  const G={};for(const v of RAMA)(G[v[4]]??=[]).push(v);for(const k in G){x.lineWidth=k*1.15;x.beginPath();for(const v of G[k]){x.moveTo(v[0],v[1]);x.lineTo(v[2],v[3])}x.stroke()}
   anda()};
- const mundo=c=>c.setTransform(E*D,0,0,E*D,.45*bt.clientWidth*D,.18*bt.clientHeight*D);
+ const mundo=c=>c.setTransform(E*D,0,0,E*D,.35*bt.clientWidth*D,.2*bt.clientHeight*D);
  let pat,ant0=0;
  function pinta(ms){
   const dt=Math.min(3,(ms-ant0)/16.7||1);ant0=ms;const T=ms/1000;let mueve=false;
@@ -388,25 +390,24 @@ addEventListener('scroll',()=>requestAnimationFrame(teje),{passive:true});new Re
   const X=late?NU[0]:px,Y=late?NU[1]:py,r=late?95:R;
   const vuelan=[];
   for(const c of cel){let m=suelta?1:0;if(X!==null){const d=Math.hypot(c.x-X,c.y-Y)/r;m=Math.max(m,lim(1.35-d*1.15+Math.sin(c.s)*.18))}
-   if(T-nace<(1290-c.y)/1240*1.1)m=1;
+   if(T-nace<Math.hypot(c.x-588,c.y-205)/1060*1.2)m=1;
    c.t=quieto?m:c.t+(m-c.t)*Math.min(1,(m>c.t?c.v*1.5:c.v)*dt);if(c.t<.004&&m===0)c.t=0;if(c.t>0)vuelan.push(c)}
   mueve=vuelan.length>0;
   cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.clearRect(0,0,cv.width,cv.height);mundo(cx);
   const quieta=new Path2D();for(const c of cel)if(c.t===0)quieta.addPath(c.c);
   cx.fillStyle=pat;cx.strokeStyle=pat;cx.lineWidth=1.4;cx.fill(quieta);cx.stroke(quieta);
   if(mueve){cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='destination-over';cx.drawImage(esq,0,0);cx.restore()}
-  else{cx.lineWidth=9;cx.lineCap='round';cx.strokeStyle='#6d4a33';cx.beginPath();cx.moveTo(502,1284);cx.quadraticCurveTo(503,1340,500,1390);cx.stroke()}
-  for(const c of vuelan){const t=c.t,u=t*t*(3-2*t),b=c.a+Math.sin(T*.6+c.s)*.25,dx=(Math.cos(b)*.75+.35)*c.l*u+Math.sin(T*1.1+c.s)*7*u,dy=(Math.sin(b)*.75-.4)*c.l*u+Math.cos(T*.9+c.s)*7*u;
+    for(const c of vuelan){const t=c.t,u=t*t*(3-2*t),b=c.a+Math.sin(T*.6+c.s)*.25,dx=(Math.cos(b)*.75+.35)*c.l*u+Math.sin(T*1.1+c.s)*7*u,dy=(Math.sin(b)*.75-.4)*c.l*u+Math.cos(T*.9+c.s)*7*u;
    cx.save();cx.translate(c.x+dx,c.y+dy);cx.rotate(c.r*u+Math.sin(T+c.s)*.2*u);const k=1-.35*u;cx.scale(k,k*(1-.5*u*Math.abs(Math.sin(T*.8+c.s))));cx.translate(-c.x,-c.y);cx.globalAlpha=1-.45*u;cx.fill(c.c);cx.restore()}
   // el hilo: puntadas sobre la hoja y un cabo suelto que se mece
   cx.globalAlpha=1;cx.strokeStyle='#3d7a58';cx.lineCap='round';cx.lineWidth=1.7/E;const w=quieto?0:Math.sin(T*1.3)*16,w2=quieto?0:Math.cos(T*.9)*12;
-  cx.beginPath();cx.moveTo(NU[0],NU[1]);cx.bezierCurveTo(NU[0]+110,NU[1]-90+w,NU[0]+230,NU[1]+30+w2,NU[0]+330,NU[1]-70);cx.bezierCurveTo(NU[0]+430,NU[1]-170-w2,NU[0]+520,NU[1]-60+w,NU[0]+640,NU[1]-130+w2);cx.stroke();
+  cx.beginPath();cx.moveTo(NU[0],NU[1]);cx.bezierCurveTo(NU[0]+110,NU[1]-90+w,NU[0]+230,NU[1]+30+w2,NU[0]+320,NU[1]-60);cx.bezierCurveTo(NU[0]+400,NU[1]-140-w2,NU[0]+470,NU[1]-50+w,NU[0]+560,NU[1]-110+w2);cx.stroke();
   const p=quieto?.5:(T%2.4)/2.4;cx.fillStyle='#3d7a58';cx.beginPath();cx.arc(NU[0],NU[1],5.2/E,0,7);cx.fill();
   if(px===null&&!suelta){cx.globalAlpha=(1-p)*.8;cx.lineWidth=1.2/E;cx.beginPath();cx.arc(NU[0],NU[1],(6+p*22)/E,0,7);cx.stroke()}
   if(cerca&&!quieto)requestAnimationFrame(pinta);else corre=false;
  }
  const anda=()=>{if(!listo||!E||corre)return;corre=true;requestAnimationFrame(pinta)};
- piel.onload=()=>{pat=cx.createPattern(piel,'no-repeat');listo=true;anda()};piel.src='obra/silvia-piel.webp';
+ piel.onload=()=>{pat=cx.createPattern(piel,'no-repeat');listo=true;anda()};piel.src='obra/silvia-piel.webp?v=2';
  new ResizeObserver(mide).observe(cv);
  new IntersectionObserver(([e])=>{cerca=e.isIntersecting;if(e.intersectionRatio>.35&&!visto){visto=true;nace=performance.now()/1000}if(cerca)anda()},{threshold:[0,.35]}).observe(bt);
  const en=e=>{const r=bt.getBoundingClientRect();px=(e.clientX-r.left)/E;py=(e.clientY-r.top)/E;anda()},fuera=()=>{px=py=null;anda()};
