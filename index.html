@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silvia Mau, fotógrafa</title>
-<meta name="description" content="Silvia Mau, fotógrafa en Madrid. Proyectos de autor y otros trabajos.">
-<link rel="icon" href="fotos/marca.png">
+<meta name="description" content="Silvia Mau, fotógrafa en Madrid. Hilos y otros trabajos.">
+<link rel="icon" href="imagenes/marca.png">
 <style>
 @font-face{font-family:Jost;src:url(fuentes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--papel:#eceef1;--tinta:#1d1e20;--gris:#5f6266;--g:max(5vw,20px)}
@@ -37,11 +37,11 @@ h1{font-size:clamp(44px,7vw,96px);font-weight:200;line-height:1;letter-spacing:-
 @media(max-width:640px){header{align-items:flex-start}header img{height:46px}nav{flex-direction:column;gap:0;text-align:right}nav a{padding:6px 0}.portada>img{width:150vw;right:-28vw;top:46%}}
 </style>
 <header>
-  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="fotos/logo.png" alt="" width="306" height="512"></a>
-  <nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="imagenes/logo.png" alt="" width="306" height="512"></a>
+  <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#artes">Artes</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
 </header>
 <section class="portada" id="inicio">
-  <img src="fotos/hilos-5.jpg" alt="Una hoja seca, casi transparente, sobre fondo blanco">
+  <img src="imagenes/hilos-5.jpg" alt="Una hoja seca, casi transparente, sobre fondo blanco">
   <div><h1>Silvia Mau</h1><p>Fotógrafa. Madrid.</p></div>
 </section>
 
@@ -50,39 +50,23 @@ h1{font-size:clamp(44px,7vw,96px);font-weight:200;line-height:1;letter-spacing:-
 .cab{display:flex;justify-content:space-between;align-items:center;padding:0 var(--g);margin-bottom:clamp(22px,3.4vh,40px)}
 .fl{display:flex;gap:6px;margin-right:-12px}.fl button{width:48px;height:48px;display:grid;place-items:center;transition:opacity .3s}.fl button:disabled{opacity:.25;cursor:default}
 .fl svg,dialog svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1}
+.pr [data-i]{cursor:zoom-in}
+.serie{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(40px,11vh,130px);padding:0 var(--g)}
+.serie img{width:100%;height:auto}
+.serie :nth-child(1){grid-column:1/10}.serie :nth-child(2){grid-column:7/13}.serie :nth-child(3){grid-column:1/13}.serie :nth-child(4){grid-column:1/8}.serie :nth-child(5){grid-column:6/13}
 .tira{display:flex;gap:clamp(10px,1.4vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);padding:0 var(--g);scrollbar-width:none}
 .tira::-webkit-scrollbar{display:none}
-.tira button{flex:none;scroll-snap-align:start;cursor:zoom-in}
+.tira button{flex:none;scroll-snap-align:start}
 .tira img{height:min(68vh,56vw);width:auto;max-width:none}
-@media(max-width:640px){.tira img{height:56vw}.tira button:only-child img{height:auto}}
+@media(max-width:640px){.serie{row-gap:28px}.serie :nth-child(n){grid-column:1/13}.serie :nth-child(2){grid-column:3/13}.serie :nth-child(4){grid-column:1/11}}
 </style>
 <main>
-<div id="proyectos"></div>
-
-<style>
-.tr{padding:clamp(72px,13vh,150px) var(--g);background:#fff}
-.dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,84px);align-items:end}
-.lista button{display:block;min-height:44px;text-align:left;font-size:clamp(30px,3.5vw,48px);font-weight:300;line-height:1.3;color:#8b8e92;transition:color .4s}
-.lista button:hover,.lista button[aria-selected=true]{color:var(--tinta)}
-.marco{position:relative}
-.marco .tira{padding:0;scroll-padding:0;gap:0}
-.marco .tira button{width:100%;aspect-ratio:3/2}.marco .tira img{width:100%;height:100%;object-fit:contain;object-position:right}
-.marco .pie{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--gris);font-variant-numeric:tabular-nums}
-@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="tr" id="trabajos">
-  <div class="dos">
-    <div class="lista" role="tablist" aria-label="Trabajos" aria-orientation="vertical"></div>
-    <div class="marco" id="panel" role="tabpanel" tabindex="-1">
-      <div class="tira"></div>
-      <div class="pie"><span id="cuenta" aria-live="polite">1 de 5</span><span class="fl"></span></div>
-    </div>
-  </div>
-</section>
+<div id="series"></div>
 
 <style>
 .yo{padding:clamp(72px,13vh,150px) var(--g)}
-.yo .dos{align-items:start}
+.dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,84px);align-items:start}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}
 .yo img{width:min(221px,56vw)}
 .yo h2{margin-bottom:28px}
 .yo p{max-width:34em;font-size:19px}.yo p+p{margin-top:1em}
@@ -91,7 +75,7 @@ h1{font-size:clamp(44px,7vw,96px);font-weight:200;line-height:1;letter-spacing:-
 </style>
 <section class="yo" id="sobre-mi">
   <div class="dos">
-    <img src="fotos/silvia.jpg" width="221" height="221" alt="Silvia Mau junto a su cámara">
+    <img src="imagenes/silvia.jpg" width="221" height="221" alt="Silvia Mau junto a su cámara">
     <div>
       <h2>Sobre mí</h2>
       <p>Soy extremeña y vivo en Madrid. Estudié audiovisuales y llegué a la fotografía por su lado más conceptual.</p>
@@ -138,47 +122,29 @@ dialog button{width:48px;height:48px;display:grid;place-items:center}
 
 <script>
 {
-// Para cambiar títulos, fondos o descripciones de las fotos, edita estas listas.
-// f = color de fondo de la sección, t = color del texto
-const proyectos=[
+// Para cambiar títulos, fondos o descripciones de las fotos, edita esta lista.
+// f = color de fondo, t = color del texto, tira = las fotos pasan de lado
+const series=[
  {n:'Hilos',k:'hilos',f:'#eceef1',a:['Retrato antiguo con una hoja en forma de rostro','Cuerpo en movimiento tras una hoja perforada','Figura envuelta en tela blanca en la niebla','Retrato de una pareja con una hoja en primer plano','Hoja seca casi transparente sobre blanco']},
- {n:'Y la brisa',k:'y-la-brisa',f:'#151515',t:'#ededeb',a:['Mujer sentada entre rocas','Niña con la mano junto a la boca','Hombre con boina junto a un coche','Tres mujeres en un banco al fondo de la calle','Mujer con sombrero entre la gente']},
- {n:'Abismos',k:'abismos',f:'#d9d9d7',a:['Cinco niños junto a un muro encalado','Hombre sentado ante una puerta','Retrato de un niño','Tres niños conversando','Niña caminando por una calle empedrada']},
- {n:'Rhipsalis',k:'rhipsalis',f:'#8fb0ba',a:['Mano que sostiene una rama seca contra el cielo','Brazo sobre una trama vegetal verde','Mujer con velo tendida sobre una roca','Rama desnuda contra un cielo gris','Agujas de hielo sobre la tierra']}];
-const trabajos=[
- {n:'Eventos',k:'eventos',a:['Coche clásico de frente','Novia poniéndose un pendiente','Coche clásico y novio al fondo','Novia de perfil','Mano con alianza']},
- {n:'Artes',k:'artes',a:['Retrato de un hombre con camisa de cuadros','Mujer y hombre junto a una mesa en una sala vacía','Retrato de una mujer con jersey morado','Mujer al fondo de un pasillo','Tres mujeres en escena']},
- {n:'Estudio',k:'estudio',a:['Retrato de una mujer sonriendo','Mujer con chaqueta verde','Mujer recogiéndose el pelo','Mujer con camisa blanca','Retrato sobre fondo gris']}];
+ {n:'Artes',k:'artes',f:'#151515',t:'#ededeb',tira:1,a:['Retrato de un hombre con camisa de cuadros','Mujer y hombre junto a una mesa en una sala vacía','Retrato de una mujer con jersey morado','Mujer al fondo de un pasillo','Tres mujeres en escena']}];
 
 const $=(s,r=document)=>r.querySelector(s);
-const fotos=(g,pre)=>g.a.map((a,i)=>`<button data-i="${i}" aria-label="Ampliar: ${a}"><img src="fotos/${g.k}-${i+1}.jpg" alt="${a}" loading="${pre?'eager':'lazy'}"></button>`).join('');
-const flechas='<button class="an" aria-label="Fotos anteriores"><svg viewBox="0 0 28 28"><path d="M26 14H3M10 7l-7 7 7 7"/></svg></button><button class="si" aria-label="Fotos siguientes"><svg viewBox="0 0 28 28"><path d="M2 14h23M18 7l7 7-7 7"/></svg></button>';
+const fotos=g=>g.a.map((a,i)=>`<button data-i="${i}" aria-label="Ampliar: ${a}"><img src="imagenes/${g.k}-${i+1}.jpg" alt="${a}"></button>`).join('');
+const flechas='<div class="fl"><button class="an" aria-label="Fotos anteriores"><svg viewBox="0 0 28 28"><path d="M26 14H3M10 7l-7 7 7 7"/></svg></button><button class="si" aria-label="Fotos siguientes"><svg viewBox="0 0 28 28"><path d="M2 14h23M18 7l7 7-7 7"/></svg></button></div>';
 
-function mover(caja,alCambiar){
- const t=$('.tira',caja),an=$('.an',caja),si=$('.si',caja);
- const paso=d=>{const b=t.children;if(b.length)t.scrollBy({left:d*(b[1].offsetLeft-b[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
- const ver=()=>{an.disabled=t.scrollLeft<4;si.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-4;alCambiar&&alCambiar(t)};
+$('#series').innerHTML=series.map((p,i)=>`<section class="pr" id="${p.k}" data-p="${i}" style="--f:${p.f};${p.t?`--t:${p.t}`:''}"><div class="cab"><h2>${p.n}</h2>${p.tira?flechas:''}</div><div class="${p.tira?'tira':'serie'}">${fotos(p)}</div></section>`).join('');
+
+document.querySelectorAll('.tira').forEach(t=>{
+ const c=t.closest('.pr'),an=$('.an',c),si=$('.si',c);
+ const paso=d=>t.scrollBy({left:d*(t.children[1].offsetLeft-t.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ const ver=()=>{an.disabled=t.scrollLeft<4;si.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-4};
  an.onclick=()=>paso(-1);si.onclick=()=>paso(1);
  t.addEventListener('scroll',ver,{passive:true});t.addEventListener('load',ver,true);addEventListener('resize',ver);ver();
- return ver;
-}
-
-$('#proyectos').innerHTML=proyectos.map((p,i)=>`<section class="pr" id="${p.k}" data-p="${i}" style="--f:${p.f};${p.t?`--t:${p.t}`:''}"><div class="cab"><h2>${p.n}</h2><div class="fl">${flechas}</div></div><div class="tira">${fotos(p,1)}</div></section>`).join('');
-document.querySelectorAll('.pr').forEach(s=>mover(s));
-
-const marco=$('.marco'),lista=$('.lista');let actual=0;
-$('.fl',marco).innerHTML=flechas;
-lista.innerHTML=trabajos.map((t,i)=>`<button role="tab" id="t-${t.k}" aria-controls="panel" data-t="${i}">${t.n}</button>`).join('');
-const verT=mover(marco,t=>{$('#cuenta').textContent=`${Math.round(t.scrollLeft/(t.clientWidth||1))+1} de 5`});
-function elegir(i){actual=i;[...lista.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});
- const t=$('.tira',marco);t.innerHTML=fotos(trabajos[i],1);t.scrollLeft=0;$('#panel').setAttribute('aria-labelledby','t-'+trabajos[i].k);verT()}
-lista.onclick=e=>{const b=e.target.closest('[data-t]');b&&elegir(+b.dataset.t)};
-lista.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();elegir((actual+d+trabajos.length)%trabajos.length);lista.children[actual].focus()}};
-elegir(0);
+});
 
 const v=$('#visor');let g,n;
-const pon=i=>{n=(i+5)%5;$('#vi').src=`fotos/${g.k}-${n+1}.jpg`;$('#vi').alt=g.a[n];$('#vt').textContent=g.n;$('#vc').textContent=`${n+1} de 5`};
-document.addEventListener('click',e=>{const b=e.target.closest('.tira button');if(!b)return;const s=b.closest('.pr');g=s?proyectos[s.dataset.p]:trabajos[actual];
+const pon=i=>{n=(i+5)%5;$('#vi').src=`imagenes/${g.k}-${n+1}.jpg`;$('#vi').alt=g.a[n];$('#vt').textContent=g.n;$('#vc').textContent=`${n+1} de 5`};
+document.addEventListener('click',e=>{const b=e.target.closest('.pr [data-i]');if(!b)return;g=series[b.closest('.pr').dataset.p];
  v.style.setProperty('--f',g.f||'#fff');v.style.setProperty('--t',g.t||'#1d1e20');pon(+b.dataset.i);v.showModal()});
 $('#vx').onclick=()=>v.close();$('#va').onclick=()=>pon(n-1);$('#vs').onclick=()=>pon(n+1);
 v.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pon(n+1);if(e.key==='ArrowLeft')pon(n-1)});
