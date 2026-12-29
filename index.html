@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silvia Mau, fotógrafa</title>
+<meta name="description" content="Silvia Mau, fotógrafa en Madrid. Proyectos de autor y otros trabajos.">
+<link rel="icon" href="fotos/marca.png">
+<style>
+@font-face{font-family:Jost;src:url(fuentes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--papel:#eceef1;--tinta:#1d1e20;--gris:#5f6266;--g:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0;font-weight:inherit}ul{list-style:none}
+h2{font-size:clamp(34px,4.6vw,60px);font-weight:300;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+img{display:block;max-width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--g)}
+header img{height:52px;width:auto}
+nav{display:flex;gap:clamp(16px,2.6vw,38px)}nav a{padding:10px 0}
+.portada{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden}
+.portada>img{position:absolute;right:0;top:50%;width:min(92vw,150svh);max-width:none;transform:translateY(-50%);
+ -webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);mask-composite:intersect;animation:llegar 2.4s ease-out both}
+@keyframes llegar{from{opacity:0}}
+.portada div{position:absolute;left:var(--g);bottom:clamp(28px,6vh,64px)}
+h1{font-size:clamp(44px,7vw,96px);font-weight:200;line-height:1;letter-spacing:-.02em;margin-left:-.05em}
+.portada p{margin-top:14px;color:var(--gris)}
+@media(max-width:640px){header{align-items:flex-start}header img{height:46px}nav{flex-direction:column;gap:0;text-align:right}nav a{padding:6px 0}.portada>img{width:150vw;right:-28vw;top:46%}}
+</style>
+<header>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="fotos/logo.png" alt="" width="306" height="512"></a>
+  <nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+</header>
+<section class="portada" id="inicio">
+  <img src="fotos/hilos-5.jpg" alt="Una hoja seca, casi transparente, sobre fondo blanco">
+  <div><h1>Silvia Mau</h1><p>Fotógrafa. Madrid.</p></div>
+</section>
+
+<style>
+.pr{padding:clamp(56px,9vh,110px) 0;background:var(--f);color:var(--t,var(--tinta))}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:0 var(--g);margin-bottom:clamp(22px,3.4vh,40px)}
+.fl{display:flex;gap:6px;margin-right:-12px}.fl button{width:48px;height:48px;display:grid;place-items:center;transition:opacity .3s}.fl button:disabled{opacity:.25;cursor:default}
+.fl svg,dialog svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1}
+.tira{display:flex;gap:clamp(10px,1.4vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);padding:0 var(--g);scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira button{flex:none;scroll-snap-align:start;cursor:zoom-in}
+.tira img{height:min(68vh,56vw);width:auto;max-width:none}
+@media(max-width:640px){.tira img{height:56vw}.tira button:only-child img{height:auto}}
+</style>
+<main>
+<div id="proyectos"></div>
+
+<style>
+.tr{padding:clamp(72px,13vh,150px) var(--g);background:#fff}
+.dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,84px);align-items:end}
+.lista button{display:block;min-height:44px;text-align:left;font-size:clamp(30px,3.5vw,48px);font-weight:300;line-height:1.3;color:#8b8e92;transition:color .4s}
+.lista button:hover,.lista button[aria-selected=true]{color:var(--tinta)}
+.marco{position:relative}
+.marco .tira{padding:0;scroll-padding:0;gap:0}
+.marco .tira button{width:100%;aspect-ratio:3/2}.marco .tira img{width:100%;height:100%;object-fit:contain;object-position:right}
+.marco .pie{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--gris);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tr" id="trabajos">
+  <div class="dos">
+    <div class="lista" role="tablist" aria-label="Trabajos" aria-orientation="vertical"></div>
+    <div class="marco" id="panel" role="tabpanel" tabindex="-1">
+      <div class="tira"></div>
+      <div class="pie"><span id="cuenta" aria-live="polite">1 de 5</span><span class="fl"></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.yo{padding:clamp(72px,13vh,150px) var(--g)}
+.yo .dos{align-items:start}
+.yo img{width:min(221px,56vw)}
+.yo h2{margin-bottom:28px}
+.yo p{max-width:34em;font-size:19px}.yo p+p{margin-top:1em}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px clamp(28px,4vw,64px);margin-top:clamp(44px,7vh,76px)}
+.datos h3{font-size:19px;margin-bottom:10px}.datos li{color:var(--gris);padding:4px 0}
+</style>
+<section class="yo" id="sobre-mi">
+  <div class="dos">
+    <img src="fotos/silvia.jpg" width="221" height="221" alt="Silvia Mau junto a su cámara">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Soy extremeña y vivo en Madrid. Estudié audiovisuales y llegué a la fotografía por su lado más conceptual.</p>
+      <p>En 2019 cursé El Proyecto Fotográfico Personal con Rosa Isabel Vázquez, en la escuela La Máquina. De ahí salió <em>Hilos</em>. Después vino la maqueta del fotolibro <em>Álveo</em>.</p>
+      <p>Fotografío el cuerpo, el paisaje y lo que tienen en común.</p>
+      <div class="datos">
+        <div><h3>Exposiciones</h3><ul>
+          <li>Diversas, festival Las Presentes. La Siberia extremeña, 2021–2022</li>
+          <li>El Poso, colectiva. Madrid, 2020</li>
+          <li>Hotel Virrey, individual. Arnedo, 2013</li>
+          <li>Espacio Platea, individual. La Rioja, 2012</li></ul></div>
+        <div><h3>Publicaciones</h3><ul><li>El Mundo</li><li>Marca</li><li>Diario La Rioja</li><li>TopChef</li><li>La Vía Go</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:#fff;padding:clamp(80px,16vh,180px) var(--g) 28px}
+footer .mail{display:inline-block;font-size:clamp(28px,6vw,84px);font-weight:200;line-height:1.1;letter-spacing:-.02em;text-underline-offset:.16em}
+.redes{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}.redes a{padding:10px 0}
+footer small{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(64px,12vh,130px);font-size:15px;color:var(--gris)}
+</style>
+<footer id="contacto">
+  <h2 style="font-size:19px;font-weight:400;margin-bottom:14px">Contacto</h2>
+  <a class="mail" href="mailto:info@silviamau.es">info@silviamau.es</a>
+  <div class="redes"><a href="https://www.instagram.com/silviamaufoto/">Instagram</a><a href="https://www.linkedin.com/in/silviamaufoto/">LinkedIn</a><a href="https://www.facebook.com/SilviaMauFoto/">Facebook</a><a href="https://x.com/silviamaufoto">X</a></div>
+  <small>© 2026 Silvia Mau <a href="aviso-legal.html">Aviso legal</a> <a href="privacidad.html">Privacidad</a></small>
+</footer>
+
+<style>
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--f,#fff);color:var(--t,var(--tinta))}
+dialog[open]{display:grid;grid-template-rows:64px minmax(0,1fr) 64px}
+dialog img{width:100%;height:100%;object-fit:contain;padding:0 16px}
+dialog div{display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+dialog button{width:48px;height:48px;display:grid;place-items:center}
+</style>
+<dialog id="visor" aria-label="Fotografía ampliada">
+  <div><span id="vt"></span><button id="vx" aria-label="Cerrar"><svg viewBox="0 0 28 28"><path d="M6 6l16 16M22 6L6 22"/></svg></button></div>
+  <img id="vi" alt="">
+  <div><button id="va" aria-label="Foto anterior"><svg viewBox="0 0 28 28"><path d="M26 14H3M10 7l-7 7 7 7"/></svg></button><span id="vc"></span><button id="vs" aria-label="Foto siguiente"><svg viewBox="0 0 28 28"><path d="M2 14h23M18 7l7 7-7 7"/></svg></button></div>
+</dialog>
+
+<script>
+{
+// Para cambiar títulos, fondos o descripciones de las fotos, edita estas listas.
+// f = color de fondo de la sección, t = color del texto
+const proyectos=[
+ {n:'Hilos',k:'hilos',f:'#eceef1',a:['Retrato antiguo con una hoja en forma de rostro','Cuerpo en movimiento tras una hoja perforada','Figura envuelta en tela blanca en la niebla','Retrato de una pareja con una hoja en primer plano','Hoja seca casi transparente sobre blanco']},
+ {n:'Y la brisa',k:'y-la-brisa',f:'#151515',t:'#ededeb',a:['Mujer sentada entre rocas','Niña con la mano junto a la boca','Hombre con boina junto a un coche','Tres mujeres en un banco al fondo de la calle','Mujer con sombrero entre la gente']},
+ {n:'Abismos',k:'abismos',f:'#d9d9d7',a:['Cinco niños junto a un muro encalado','Hombre sentado ante una puerta','Retrato de un niño','Tres niños conversando','Niña caminando por una calle empedrada']},
+ {n:'Rhipsalis',k:'rhipsalis',f:'#8fb0ba',a:['Mano que sostiene una rama seca contra el cielo','Brazo sobre una trama vegetal verde','Mujer con velo tendida sobre una roca','Rama desnuda contra un cielo gris','Agujas de hielo sobre la tierra']}];
+const trabajos=[
+ {n:'Eventos',k:'eventos',a:['Coche clásico de frente','Novia poniéndose un pendiente','Coche clásico y novio al fondo','Novia de perfil','Mano con alianza']},
+ {n:'Artes',k:'artes',a:['Retrato de un hombre con camisa de cuadros','Mujer y hombre junto a una mesa en una sala vacía','Retrato de una mujer con jersey morado','Mujer al fondo de un pasillo','Tres mujeres en escena']},
+ {n:'Estudio',k:'estudio',a:['Retrato de una mujer sonriendo','Mujer con chaqueta verde','Mujer recogiéndose el pelo','Mujer con camisa blanca','Retrato sobre fondo gris']}];
+
+const $=(s,r=document)=>r.querySelector(s);
+const fotos=(g,pre)=>g.a.map((a,i)=>`<button data-i="${i}" aria-label="Ampliar: ${a}"><img src="fotos/${g.k}-${i+1}.jpg" alt="${a}" loading="${pre?'eager':'lazy'}"></button>`).join('');
+const flechas='<button class="an" aria-label="Fotos anteriores"><svg viewBox="0 0 28 28"><path d="M26 14H3M10 7l-7 7 7 7"/></svg></button><button class="si" aria-label="Fotos siguientes"><svg viewBox="0 0 28 28"><path d="M2 14h23M18 7l7 7-7 7"/></svg></button>';
+
+function mover(caja,alCambiar){
+ const t=$('.tira',caja),an=$('.an',caja),si=$('.si',caja);
+ const paso=d=>{const b=t.children;if(b.length)t.scrollBy({left:d*(b[1].offsetLeft-b[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ const ver=()=>{an.disabled=t.scrollLeft<4;si.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-4;alCambiar&&alCambiar(t)};
+ an.onclick=()=>paso(-1);si.onclick=()=>paso(1);
+ t.addEventListener('scroll',ver,{passive:true});t.addEventListener('load',ver,true);addEventListener('resize',ver);ver();
+ return ver;
+}
+
+$('#proyectos').innerHTML=proyectos.map((p,i)=>`<section class="pr" id="${p.k}" data-p="${i}" style="--f:${p.f};${p.t?`--t:${p.t}`:''}"><div class="cab"><h2>${p.n}</h2><div class="fl">${flechas}</div></div><div class="tira">${fotos(p,1)}</div></section>`).join('');
+document.querySelectorAll('.pr').forEach(s=>mover(s));
+
+const marco=$('.marco'),lista=$('.lista');let actual=0;
+$('.fl',marco).innerHTML=flechas;
+lista.innerHTML=trabajos.map((t,i)=>`<button role="tab" id="t-${t.k}" aria-controls="panel" data-t="${i}">${t.n}</button>`).join('');
+const verT=mover(marco,t=>{$('#cuenta').textContent=`${Math.round(t.scrollLeft/(t.clientWidth||1))+1} de 5`});
+function elegir(i){actual=i;[...lista.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});
+ const t=$('.tira',marco);t.innerHTML=fotos(trabajos[i],1);t.scrollLeft=0;$('#panel').setAttribute('aria-labelledby','t-'+trabajos[i].k);verT()}
+lista.onclick=e=>{const b=e.target.closest('[data-t]');b&&elegir(+b.dataset.t)};
+lista.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();elegir((actual+d+trabajos.length)%trabajos.length);lista.children[actual].focus()}};
+elegir(0);
+
+const v=$('#visor');let g,n;
+const pon=i=>{n=(i+5)%5;$('#vi').src=`fotos/${g.k}-${n+1}.jpg`;$('#vi').alt=g.a[n];$('#vt').textContent=g.n;$('#vc').textContent=`${n+1} de 5`};
+document.addEventListener('click',e=>{const b=e.target.closest('.tira button');if(!b)return;const s=b.closest('.pr');g=s?proyectos[s.dataset.p]:trabajos[actual];
+ v.style.setProperty('--f',g.f||'#fff');v.style.setProperty('--t',g.t||'#1d1e20');pon(+b.dataset.i);v.showModal()});
+$('#vx').onclick=()=>v.close();$('#va').onclick=()=>pon(n-1);$('#vs').onclick=()=>pon(n+1);
+v.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pon(n+1);if(e.key==='ArrowLeft')pon(n-1)});
+let x0;v.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+v.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)pon(n+(d<0?1:-1))});
+}
+</script>
+</body>
+</html>
