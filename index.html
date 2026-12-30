@@ -21,11 +21,14 @@ img{display:block}
 .sobre{position:relative;z-index:2}
 #hilo{position:absolute;inset:0;width:100%;pointer-events:none;z-index:2;overflow:visible}
 #hilo path{fill:none;stroke:url(#luz);stroke-width:2.2;stroke-linecap:round}
+#hilo g path{stroke-width:var(--w);stroke-dasharray:1 1.2;stroke-dashoffset:1.1;opacity:0;transition:stroke-dashoffset .5s ease-in,opacity .1s .4s}
+#hilo g .crece path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset var(--t) cubic-bezier(.3,.1,.3,1) var(--d),opacity .01s var(--d)}
+@media(prefers-reduced-motion:reduce){#hilo g path{transition:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg id="hilo" aria-hidden="true"><defs><linearGradient id="luz" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="2400" spreadMethod="repeat"><stop offset="0" stop-color="#f28a0c"/><stop offset=".25" stop-color="#fbb00e"/><stop offset=".5" stop-color="#dc9a17"/><stop offset=".78" stop-color="#f77f00"/><stop offset="1" stop-color="#f28a0c"/></linearGradient></defs><path/></svg>
+<svg id="hilo" aria-hidden="true"><defs><linearGradient id="luz" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"></linearGradient></defs><path/><g></g></svg>
 
 <style>
 header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--g)}
@@ -41,7 +44,7 @@ i[data-h]{position:absolute;width:0;height:0}
 @media(max-width:640px){.hoja{width:150vw;right:-28vw;top:55%}}
 </style>
 <header>
-  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=8" alt="" width="1214" height="284"><i data-h data-s style="left:99.7%;top:38.7%"></i></a>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=9" alt="" width="1214" height="284"><i data-h data-s style="left:99.7%;top:38.7%"></i></a>
   <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#alveo">Álveo</a><a href="#silvia">Silvia</a></nav>
 </header>
 <section class="portada" id="inicio">
@@ -295,30 +298,65 @@ lamina($('#nervios'),{tinta:'#a9adb322',luz:'#7a5136'});
 lamina($('#cauce'),{tinta:'#ffffff2e',luz:'#ffffff',girar:Math.PI});
 
 // ---------- el hilo que cose la página ----------
-const svg=$('#hilo'),hilo=$('path',svg),cost=$('.costura svg');let largo=0,tabla=[];
+const svg=$('#hilo'),hilo=$('path',svg),cost=$('.costura svg');let largo=0,tabla=[],pts=[];const DC=13;
 function cose(){
  const B=document.body.getBoundingClientRect(),W=B.width,H=B.height;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const P=$$('i[data-h]').map(e=>{const r=e.getBoundingClientRect(),d=e.hasAttribute('data-r');return [d?r.left-B.left:lim(r.left-B.left,10,W-10),r.top-B.top,d,e.hasAttribute('data-t'),e.hasAttribute('data-s'),e.hasAttribute('data-f')]});
  // si la hoja queda debajo, el hilo da la vuelta con holgura
  if(P[1][0]<P[0][0]+30){const x=Math.min(P[0][0]+26,W-12);P.splice(1,0,[x,P[0][1]+30,0,0,0,0,1])}
+ // el hilo sale de la U con su mismo color y despues va cambiando de naranja a amarillo y dorado
+ const luz=$('#luz'),tonos=['#f28a0c','#fbb00e','#dc9a17','#f77f00'],y0=P[0][1]+4;luz.setAttribute('y2',H);luz.innerHTML=[[0,'#b0640f'],[y0,'#b0640f'],[y0+190,'#d47a10'],...Array.from({length:Math.ceil(H/600)},(_,i)=>[y0+420+i*600,tonos[i%4]])].map(([y,c])=>`<stop offset="${(y/H).toFixed(5)}" stop-color="${c}"/>`).join('');
  let d=`M${P[0][0]} ${P[0][1]}`;
- for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=c[2]&&b[2]?.05:.2;
+ const V=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=c[2]&&b[2]?.05:.2;
   // la firma sale en horizontal; en la punta de la hoja toma la direccion del nervio
   const l=Math.hypot(c[0]-b[0],c[1]-b[1]),s1=b[6]?[0,46]:b[4]?[c[6]?(c[0]-b[0])*.6:Math.max(16,l*.36),0]:b[5]?[(b[0]-a[0])*.6,(b[1]-a[1])*.6]:b[3]?[(c[0]-b[0])*.4,(c[1]-b[1])*.4]:[(c[0]-a[0])*k,(c[1]-a[1])*k],n=Math.hypot(e[0]-c[0],e[1]-c[1])||1,s2=c[6]?[0,17]:c[5]?[(c[0]-b[0])*.3,(c[1]-b[1])*.3]:c[3]?[(e[0]-c[0])/n*l*.36,(e[1]-c[1])/n*l*.36]:[(e[0]-b[0])*k,(e[1]-b[1])*k];
-  d+=`C${b[0]+s1[0]} ${b[1]+s1[1]} ${c[0]-s2[0]} ${c[1]-s2[1]} ${c[0]} ${c[1]}`}
+  V.push([b[0],b[1],b[0]+s1[0],b[1]+s1[1],c[0]-s2[0],c[1]-s2[1],c[0],c[1]]);  d+=`C${b[0]+s1[0]} ${b[1]+s1[1]} ${c[0]-s2[0]} ${c[1]-s2[1]} ${c[0]} ${c[1]}`}
  hilo.setAttribute('d',d);largo=hilo.getTotalLength();hilo.style.strokeDasharray=largo;tabla=[];let my=0;
- for(let i=0;i<=400;i++){const q=hilo.getPointAtLength(largo*i/400);my=Math.max(my,q.y);tabla.push(my)}
+ // recorre las curvas una vez y guarda un punto cada DC pixeles
+ pts=[];let ac=0,sig=0,ux=P[0][0],uy=P[0][1];
+ for(const v of V){const n=Math.ceil(Math.hypot(v[6]-v[0],v[7]-v[1])/5)+8;for(let i=0;i<=n;i++){const t=i/n,m=1-t,a=m*m*m,b=3*m*m*t,c=3*m*t*t,e=t*t*t,x=a*v[0]+b*v[2]+c*v[4]+e*v[6],y=a*v[1]+b*v[3]+c*v[5]+e*v[7],h=Math.hypot(x-ux,y-uy);while(sig<=ac+h){const f=h?(sig-ac)/h:0;pts.push([ux+(x-ux)*f,uy+(y-uy)*f]);sig+=DC}ac+=h;ux=x;uy=y}}
+ for(let i=0;i<=400;i++){my=Math.max(my,pts[Math.min(pts.length-1,Math.round(largo*i/400/DC))][1]);tabla.push(my)}
+ ramifica(B,W);
  // puntadas de la unión entre Hilos y Álveo
  const n=Math.round(W/46);cost.setAttribute('viewBox',`0 0 ${W} 120`);cost.innerHTML='<path d="'+Array.from({length:n},(_,i)=>{const x=(i+.5)*W/n,s=((i*37)%11)-5;return `M${x-9+s} ${30+((i*53)%13)}L${x+9+s} ${90-((i*29)%13)}`}).join('')+'"/>';
  tira();
 }
+// ---------- ramas: al hilo le salen nervios, distintos en cada visita ----------
+const semilla=+new URLSearchParams(location.search).get('rama')||Math.random()*1e9|0,gr=$('g',svg);let ramas=[];
+function ramifica(B,W){
+ let s=semilla;const az=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},entre=(a,b)=>a+(b-a)*az();
+ // zonas que se respetan: textos, menu, puntos, retrato y libro
+ const Z=[];const veda=(q,m,col)=>$$(q).forEach(e=>{const r=e.getBoundingClientRect(),c=col&&e.closest(col).getBoundingClientRect();if(r.width)Z.push([r.left-B.left-m,(c||r).top-B.top-m,r.right-B.left+m,(c||r).bottom-B.top+m])});
+ veda('header>a,header nav',14);veda('main .sobre:not(.retrato)>*,main p.sobre,.prosa p,.video,.yo p,.yo h3,.yo li,.mail,footer nav,footer small,h2',16);veda('.nudo',26);veda('.retrato,.libro,.hoja img',0);veda('.cita svg,.cita figcaption',20,'.cita');veda('.poema',-W*.075);
+ const libre=(x,y)=>x>6&&x<W-6&&!Z.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]);
+ const tallo=(x,y,a,L,k)=>{const n=Math.max(4,Math.round(L/7)),p=[[x,y,a]];for(let i=0;i<n;i++){a+=k/n+entre(-.07,.07);x+=Math.cos(a)*L/n;y+=Math.sin(a)*L/n;p.push([x,y,a])}return p};
+ const traza=p=>{let d=`M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;for(let i=1;i<p.length-1;i++)d+=`Q${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)} ${((p[i][0]+p[i+1][0])/2).toFixed(1)} ${((p[i][1]+p[i+1][1])/2).toFixed(1)}`;const u=p[p.length-1];return d+`L${u[0].toFixed(1)} ${u[1].toFixed(1)}`};
+ // la rama se separa del hilo y no pisa ni el hilo ni otra rama
+ const M=pts.slice(),dc=DC,nM=M.length;
+ const lejos=(x,y,m)=>!M.some(q=>Math.abs(q[0]-x)<m&&Math.abs(q[1]-y)<m&&Math.hypot(q[0]-x,q[1]-y)<m);
+ const chico=W<760,max=chico?125:225,min=chico?44:60;ramas=[];let html='',l=entre(60,160),lado=1;
+ while(l<largo-60){
+  const k=l/dc,qa=M[Math.min(nM-1,k|0)],qb=M[Math.min(nM-1,(k|0)+1)],q={x:qa[0]+(qb[0]-qa[0])*(k%1),y:qa[1]+(qb[1]-qa[1])*(k%1)},m0=M[Math.max(0,Math.round(l/dc)-1)],m1=M[Math.min(nM-1,Math.round(l/dc)+1)],an=Math.atan2(m1[1]-m0[1],m1[0]-m0[0]);let hecho=false;
+  if(libre(q.x,q.y))for(let v=0;v<7&&!hecho;v++){
+   const L=entre(min,max)*(1-v*.1),sg=v%2?-lado:lado,o=[],a0=an+sg*entre(.6,1.05),eje=tallo(q.x,q.y,a0,L,(az()<.65?-entre(.2,.6):entre(.2,.8))*sg);
+   if(!eje.slice(2).every(p=>libre(p[0],p[1]))||!eje.slice(Math.ceil(eje.length*.45)).every(p=>lejos(p[0],p[1],L*.2)))continue;
+   o.push([eje,1.7,0,1.5]);let lat=az()<.5?1:-1;const pasos=Math.max(3,Math.round(L/entre(17,24)));
+   for(let i=1;i<pasos;i++){const f=(i+entre(-.25,.25))/pasos,e=eje[Math.min(eje.length-2,Math.max(1,Math.round(f*(eje.length-1))))];lat=-lat;const l2=L*(.52-.36*f)*entre(.6,1.15);if(l2<7)continue;
+    const n2=tallo(e[0],e[1],e[2]+lat*entre(.8,1.1),l2,-lat*entre(.5,1));if(!n2.every(p=>libre(p[0],p[1]))||!lejos(n2[n2.length-1][0],n2[n2.length-1][1],9))continue;o.push([n2,1.05,f*1.25+.15,.9]);
+    if(l2>24)for(let j=1,m=Math.round(l2/13);j<m;j++){const g=j/m,h=n2[Math.min(n2.length-2,Math.round(g*(n2.length-1)))],l3=l2*(.42-.25*g)*entre(.6,1.2);if(l3<4)continue;const n3=tallo(h[0],h[1],h[2]+(j%2?1:-1)*entre(.7,1),l3,(j%2?-1:1)*.5);if(n3.every(p=>libre(p[0],p[1])))o.push([n3,.65,f*1.25+.5+g*.6,.6])}}
+   html+='<g>'+o.map(([p,w,t,u])=>`<path pathLength="1" d="${traza(p)}" style="--w:${w};--d:${(t+.35).toFixed(2)}s;--t:${u}s"/>`).join('')+'</g>';ramas.push(l/largo);for(const p of eje.slice(1))M.push(p);hecho=true;lado=-sg}
+  l+=hecho?(az()<.22?entre(40,90):entre(chico?170:230,chico?420:560)):entre(30,70)}
+ gr.innerHTML=html;
+}
+const brota=v=>{const g=gr.children;for(let i=0;i<g.length;i++)g[i].classList.toggle('crece',ramas[i]<=v)};
+let hasta=0;
 function tira(){
  const y=scrollY+innerHeight*(.62+.38*lim((scrollY+innerHeight-document.body.scrollHeight+500)/500));let i=tabla.findIndex(t=>t>y);if(i<0)i=400;
- hilo.style.strokeDashoffset=quieto?0:escrita?largo*(1-i/400):largo;
+ const v=quieto?1:escrita?i/400:0;hilo.style.strokeDashoffset=largo*(1-v);if(performance.now()>=hasta)brota(v);
 }
 let escrita=quieto||scrollY>200;hilo.style.transition=escrita?'stroke-dashoffset .7s ease-out':'none';
 // primero se escribe el nombre; despues el hilo sale de la u hacia la hoja
-const suelta=ms=>{if(escrita)return;escrita=true;hilo.style.transition=`stroke-dashoffset ${ms}s ease-in-out`;tira();setTimeout(()=>hilo.style.transition='stroke-dashoffset .7s ease-out',ms*1000)};
+const suelta=ms=>{if(escrita)return;escrita=true;hilo.style.transition=`stroke-dashoffset ${ms}s ease-in-out`;hasta=performance.now()+ms*600;setTimeout(tira,ms*600+20);tira();setTimeout(()=>hilo.style.transition='stroke-dashoffset .7s ease-out',ms*1000)};
 setTimeout(()=>suelta(2.6),3750);addEventListener('scroll',()=>{if(scrollY>120)suelta(1.2)},{passive:true});
 addEventListener('scroll',tira,{passive:true});new ResizeObserver(cose).observe(document.body);document.fonts?.ready.then(cose);
 
