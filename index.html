@@ -29,7 +29,7 @@ img{display:block}
 
 <style>
 header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--g)}
-header>a{position:relative}header img{width:clamp(320px,35vw,510px);height:auto}
+header>a{position:relative}header img{width:clamp(290px,31vw,450px);height:auto}
 nav{display:flex;gap:clamp(18px,2.8vw,42px)}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 .portada{position:relative;overflow-x:clip;height:100vh;height:100svh;min-height:540px}
 .hoja{position:absolute;right:0;top:50%;width:min(92vw,150svh);transform:translateY(-50%)}
@@ -37,11 +37,11 @@ nav{display:flex;gap:clamp(18px,2.8vw,42px)}nav a{padding:10px 0;text-decoration
 @keyframes llegar{from{opacity:0}}
 .portada h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 i[data-h]{position:absolute;width:0;height:0}
-@media(max-width:700px){header{flex-direction:column;gap:14px;padding-top:18px}header img{width:min(calc(100vw - 2*var(--g) - 26px),400px)}}
+@media(max-width:700px){header{flex-direction:column;gap:14px;padding-top:18px}header img{width:min(calc(100vw - 2*var(--g) - 36px),350px)}}
 @media(max-width:640px){.hoja{width:150vw;right:-28vw;top:55%}}
 </style>
 <header>
-  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=6" alt="" width="1454" height="284"><i data-h data-s style="left:99.9%;top:90.8%"></i></a>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=7" alt="" width="1364" height="284"><i data-h data-s style="left:99.9%;top:38.7%"></i></a>
   <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#alveo">Álveo</a><a href="#silvia">Silvia</a></nav>
 </header>
 <section class="portada" id="inicio">
@@ -233,6 +233,8 @@ footer small{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 28p
   <button class="retrato sobre" aria-pressed="false" aria-label="Retrato de Silvia Mau junto a su cámara, fundido con los nervios de una hoja seca. Pulsa para deshacer el retrato y volver a unirlo"><canvas></canvas><i data-h style="left:58%;top:-6%"></i><i data-h style="left:55.5%;top:14%"></i><i data-h style="left:58%;top:55%"></i><i data-h style="left:66%;top:95%"></i></button>
   <div class="sobre">
     <i data-h class="orilla"></i><p class="lema-yo">Fotografío un cuerpo<br>y aparece el bosque.<br>Fotografío el bosque<br>y aparece un cuerpo.</p>
+    <h3>Exposiciones</h3>
+    <ul><li>Diversas, festival Las Presentes. La Siberia extremeña, 2021–2022</li><li>El Poso, colectiva comisariada por Rosa Isabel Vázquez. Madrid, 2020</li><li>Hotel Virrey, individual. Arnedo, 2013</li><li>Espacio Platea, individual. La Rioja, 2012</li></ul>
   </div>
   </section>
 </main>
@@ -297,13 +299,13 @@ function cose(){
  const B=document.body.getBoundingClientRect(),W=B.width,H=B.height;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const P=$$('i[data-h]').map(e=>{const r=e.getBoundingClientRect(),d=e.hasAttribute('data-r');return [d?r.left-B.left:lim(r.left-B.left,10,W-10),r.top-B.top,d,e.hasAttribute('data-t'),e.hasAttribute('data-s'),e.hasAttribute('data-f')]});
  // si la hoja queda debajo, el hilo da la vuelta con holgura
- if(P[1][0]<P[0][0]+30){const x=Math.min(P[0][0]+30,W-15);P.splice(1,0,[x,P[0][1]+30])}
- // en la entrega el hilo se vuelve luz: verde, dorado y otra vez verde
+ if(P[1][0]<P[0][0]+30){const x=Math.min(P[0][0]+26,W-12);P.splice(1,0,[x,P[0][1]+30,0,0,0,0,1])}
+ // en la entrega el hilo se vuelve luz: marrón, dorado y otra vez marrón
  const ce=$('.cierre').getBoundingClientRect(),luz=$('#luz');luz.setAttribute('y1',ce.top-B.top-innerHeight*.12);luz.setAttribute('y2',ce.bottom-B.top);
  let d=`M${P[0][0]} ${P[0][1]}`;
  for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=c[2]&&b[2]?.05:.2;
   // la firma sale en horizontal; en la punta de la hoja toma la direccion del nervio
-  const l=Math.hypot(c[0]-b[0],c[1]-b[1]),s1=b[4]?[Math.min(Math.max(16,l*.36),(W-15-b[0])*.8),3]:b[5]?[(b[0]-a[0])*.6,(b[1]-a[1])*.6]:b[3]?[(c[0]-b[0])*.4,(c[1]-b[1])*.4]:[(c[0]-a[0])*k,(c[1]-a[1])*k],n=Math.hypot(e[0]-c[0],e[1]-c[1])||1,s2=c[5]?[(c[0]-b[0])*.3,(c[1]-b[1])*.3]:c[3]?[(e[0]-c[0])/n*l*.36,(e[1]-c[1])/n*l*.36]:[(e[0]-b[0])*k,(e[1]-b[1])*k];
+  const l=Math.hypot(c[0]-b[0],c[1]-b[1]),s1=b[6]?[0,46]:b[4]?[c[6]?(c[0]-b[0])*.6:Math.max(16,l*.36),0]:b[5]?[(b[0]-a[0])*.6,(b[1]-a[1])*.6]:b[3]?[(c[0]-b[0])*.4,(c[1]-b[1])*.4]:[(c[0]-a[0])*k,(c[1]-a[1])*k],n=Math.hypot(e[0]-c[0],e[1]-c[1])||1,s2=c[6]?[0,17]:c[5]?[(c[0]-b[0])*.3,(c[1]-b[1])*.3]:c[3]?[(e[0]-c[0])/n*l*.36,(e[1]-c[1])/n*l*.36]:[(e[0]-b[0])*k,(e[1]-b[1])*k];
   d+=`C${b[0]+s1[0]} ${b[1]+s1[1]} ${c[0]-s2[0]} ${c[1]-s2[1]} ${c[0]} ${c[1]}`}
  hilo.setAttribute('d',d);largo=hilo.getTotalLength();hilo.style.strokeDasharray=largo;tabla=[];let my=0;
  for(let i=0;i<=400;i++){const q=hilo.getPointAtLength(largo*i/400);my=Math.max(my,q.y);tabla.push(my)}
@@ -318,7 +320,7 @@ function tira(){
 let escrita=quieto||scrollY>200;hilo.style.transition=escrita?'stroke-dashoffset .7s ease-out':'none';
 // primero se escribe el nombre; despues el hilo sale de la u hacia la hoja
 const suelta=ms=>{if(escrita)return;escrita=true;hilo.style.transition=`stroke-dashoffset ${ms}s ease-in-out`;tira();setTimeout(()=>hilo.style.transition='stroke-dashoffset .7s ease-out',ms*1000)};
-setTimeout(()=>suelta(2.6),3450);addEventListener('scroll',()=>{if(scrollY>120)suelta(1.2)},{passive:true});
+setTimeout(()=>suelta(2.6),3750);addEventListener('scroll',()=>{if(scrollY>120)suelta(1.2)},{passive:true});
 addEventListener('scroll',tira,{passive:true});new ResizeObserver(cose).observe(document.body);document.fonts?.ready.then(cose);
 
 // ---------- la cita, hecha de hilo ----------
