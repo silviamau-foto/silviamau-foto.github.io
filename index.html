@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silvia Mau, fotógrafa</title>
 <meta name="description" content="Silvia Mau, fotógrafa. Hilos, una serie fotográfica, y Álveo, el fotolibro que nació de ella.">
-<link rel="icon" href="obra/marca.png?v=5">
+<link rel="icon" href="obra/marca.png?v=6">
 <style>
 @font-face{font-family:Garamond;src:url(fuentes/garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Jost;src:url(fuentes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -29,23 +29,24 @@ img{display:block}
 
 <style>
 header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--g)}
-header img{height:92px;width:auto}
+header img{width:clamp(320px,37vw,540px);height:auto}
 nav{display:flex;gap:clamp(18px,2.8vw,42px)}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 .portada{position:relative;overflow-x:clip;height:100vh;height:100svh;min-height:540px}
 .hoja{position:absolute;right:0;top:50%;width:min(92vw,150svh);transform:translateY(-50%)}
 .hoja img{width:100%;height:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);mask-composite:intersect;animation:llegar 2.4s ease-out both}
 @keyframes llegar{from{opacity:0}}
-.portada h1{position:absolute;left:var(--g);bottom:clamp(28px,7vh,72px);font-size:clamp(44px,7vw,100px);font-weight:200;line-height:1;letter-spacing:-.02em;margin-left:-.05em}
+.portada h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 i[data-h]{position:absolute;width:0;height:0}
-@media(max-width:640px){.hoja{width:150vw;right:-28vw;top:46%}}
+@media(max-width:700px){header{flex-direction:column;gap:14px;padding-top:18px}header img{width:min(calc(100vw - 2*var(--g)),420px)}}
+@media(max-width:640px){.hoja{width:150vw;right:-28vw;top:55%}}
 </style>
 <header>
-  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.webp" alt="" width="520" height="476"></a>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=4" alt="" width="2048" height="382"></a>
   <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#alveo">Álveo</a><a href="#silvia">Silvia</a></nav>
 </header>
 <section class="portada" id="inicio">
   <div class="hoja"><img src="obra/hilos-5.jpg" width="1192" height="789" alt="Una hoja seca, casi transparente"><i data-h style="left:67.6%;top:72.2%"></i></div>
-  <h1 class="sobre">Silvia Mau</h1>
+  <h1>Silvia Mau</h1>
   <i data-h style="left:74%;top:97%"></i>
 </section>
 
