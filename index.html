@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:Garamond;src:url(fuentes/garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Jost;src:url(fuentes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--papel:#eceef1;--tinta:#4a3a25;--gris:#756144;--hilo:#7d5f3a;--carton:#b3aea4;--g:max(5vw,20px)}
+:root{color-scheme:light;--papel:#eceef1;--tinta:#4a3a25;--gris:#756144;--hilo:#f28a0c;--carton:#b3aea4;--g:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;position:relative;background:var(--papel);color:var(--tinta);font:400 18px/1.6 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,figure{margin:0;padding:0;font-weight:inherit}ul{list-style:none}
@@ -19,17 +19,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:1px solid var(--hilo);outline-offset:5px}
 img{display:block}
 .sobre{position:relative;z-index:2}
-#hilo{position:absolute;inset:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
-#hilo path{fill:none;stroke:url(#luz);stroke-width:1.6;stroke-linecap:round}
+#hilo{position:absolute;inset:0;width:100%;pointer-events:none;z-index:2;overflow:visible}
+#hilo path{fill:none;stroke:url(#luz);stroke-width:2.2;stroke-linecap:round}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg id="hilo" aria-hidden="true"><defs><linearGradient id="luz" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7d5f3a"/><stop offset=".2" stop-color="#a57c33"/><stop offset=".38" stop-color="#cf9d2c"/><stop offset=".74" stop-color="#cf9d2c"/><stop offset=".88" stop-color="#a57c33"/><stop offset="1" stop-color="#7d5f3a"/></linearGradient></defs><path/></svg>
+<svg id="hilo" aria-hidden="true"><defs><linearGradient id="luz" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="2400" spreadMethod="repeat"><stop offset="0" stop-color="#f28a0c"/><stop offset=".25" stop-color="#fbb00e"/><stop offset=".5" stop-color="#dc9a17"/><stop offset=".78" stop-color="#f77f00"/><stop offset="1" stop-color="#f28a0c"/></linearGradient></defs><path/></svg>
 
 <style>
 header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--g)}
-header>a{position:relative}header img{width:clamp(290px,31vw,450px);height:auto}
+header>a{position:relative}header img{width:clamp(264px,28vw,404px);height:auto}
 nav{display:flex;gap:clamp(18px,2.8vw,42px)}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 .portada{position:relative;overflow-x:clip;height:100vh;height:100svh;min-height:540px}
 .hoja{position:absolute;right:0;top:50%;width:min(92vw,150svh);transform:translateY(-50%)}
@@ -37,11 +37,11 @@ nav{display:flex;gap:clamp(18px,2.8vw,42px)}nav a{padding:10px 0;text-decoration
 @keyframes llegar{from{opacity:0}}
 .portada h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 i[data-h]{position:absolute;width:0;height:0}
-@media(max-width:700px){header{flex-direction:column;gap:14px;padding-top:18px}header img{width:min(calc(100vw - 2*var(--g) - 36px),350px)}}
+@media(max-width:700px){header{flex-direction:column;gap:14px;padding-top:18px}header img{width:min(calc(100vw - 2*var(--g) - 44px),320px)}}
 @media(max-width:640px){.hoja{width:150vw;right:-28vw;top:55%}}
 </style>
 <header>
-  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=7" alt="" width="1364" height="284"><i data-h data-s style="left:99.9%;top:38.7%"></i></a>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=8" alt="" width="1214" height="284"><i data-h data-s style="left:99.7%;top:38.7%"></i></a>
   <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#alveo">Álveo</a><a href="#silvia">Silvia</a></nav>
 </header>
 <section class="portada" id="inicio">
@@ -72,14 +72,14 @@ i[data-h]{position:absolute;width:0;height:0}
 <style>
 .serie{position:relative;background:var(--papel);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(90px,22vh,240px);padding:clamp(60px,14vh,160px) 0}
 .foto{position:relative;margin:0}
-.foto button{position:relative;display:block;width:100%;overflow:hidden;z-index:2;cursor:zoom-in}
+.foto button{position:relative;display:block;width:100%;overflow:hidden;z-index:1;cursor:zoom-in}
 .foto button[aria-expanded=true]{cursor:zoom-out}
 .foto img{width:100%;height:auto;transition:transform 1.7s cubic-bezier(.3,0,.1,1)}
 .foto figcaption{position:relative;z-index:2;min-height:3.2em;padding:14px 0 0;max-width:26em;color:var(--gris);opacity:0;transition:opacity .7s}
 .foto button[aria-expanded=true]+figcaption{opacity:1;transition-delay:.7s}
-.nudo{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;margin:-15px;transition:opacity .4s}
-.nudo::before,.nudo::after{content:"";position:absolute;inset:0;border:1.5px solid var(--hilo);border-radius:50%;background:#fff3}
-.nudo::before{inset:11px;background:var(--hilo)}
+.nudo{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;margin:-22px;transition:opacity .4s}
+.nudo::before,.nudo::after{content:"";position:absolute;inset:0;border:2.5px solid #ff8a00;border-radius:50%;background:#fff6}
+.nudo::before{inset:13px;background:#ff8a00;border:2px solid #fff;box-shadow:0 0 0 1px #ff8a00,0 1px 8px #0005}
 .nudo::after{animation:pulso 3.6s ease-out infinite}
 @keyframes pulso{0%{transform:scale(.4);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
 [aria-expanded=true] .nudo{opacity:0}
@@ -116,12 +116,12 @@ i[data-h]{position:absolute;width:0;height:0}
 .alveo canvas{position:absolute;inset:0;width:100%;height:min(100%,1300px);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
 .alveo.fin{padding-top:clamp(70px,13vh,140px)}.fin .prosa{margin-top:0}
 .lomo{position:absolute;left:0;top:0;bottom:0;width:clamp(22px,4vw,58px);background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='210' preserveAspectRatio='none' viewBox='0 0 58 210'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%23f7f5ef' stroke-width='3.4'%3E%3Cpath d='M0 14q14 -7 29 0t29 0M0 22q14 -7 29 0t29 0M0 30q14 -7 29 0t29 0'/%3E%3C/g%3E%3Cg stroke='%23a58a63' stroke-width='2.4'%3E%3Cpath d='M20 38v152M26 36v156M32 38v152M38 40v148'/%3E%3C/g%3E%3Cpath d='M16 112q13 -8 26 0M16 118q13 -8 26 0' stroke='%23f7f5ef' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 210px,
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='210' preserveAspectRatio='none' viewBox='0 0 58 210'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%23f7f5ef' stroke-width='3.4'%3E%3Cpath d='M0 14q14 -7 29 0t29 0M0 22q14 -7 29 0t29 0M0 30q14 -7 29 0t29 0'/%3E%3C/g%3E%3Cg stroke='%23e8951a' stroke-width='2.4'%3E%3Cpath d='M20 38v152M26 36v156M32 38v152M38 40v148'/%3E%3C/g%3E%3Cpath d='M16 112q13 -8 26 0M16 118q13 -8 26 0' stroke='%23f7f5ef' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 210px,
  repeating-linear-gradient(90deg,#fdfcf9 0 4px,#d3cfc6 4px 5px);box-shadow:4px 0 16px #0003}
 .alveo .sobre{padding-right:var(--g)}
 .alveo h2{color:#fff}
 .lema{font-size:clamp(22px,2.5vw,36px);font-weight:300;line-height:1.4;max-width:20em;margin-top:.9em}
-.libro{position:relative;z-index:2;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(56px,12vh,130px);padding:20px var(--g) 44px 0;scrollbar-width:none;scroll-padding-left:0}
+.libro{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(56px,12vh,130px);padding:20px var(--g) 44px 0;scrollbar-width:none;scroll-padding-left:0}
 .libro::-webkit-scrollbar{display:none}
 .libro{gap:clamp(24px,4vw,64px);--h:min(62vh,50vw)}
 .pliego,.escena{flex:none;height:var(--h);scroll-snap-align:center;box-shadow:0 14px 34px #0002}
@@ -174,8 +174,8 @@ i[data-h]{position:absolute;width:0;height:0}
 .cita{position:relative;min-height:150vh;margin:0;padding:0 var(--g)}
 .cita>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:26px}
 .cita svg{display:block;width:min(100%,820px);margin:0 auto;overflow:visible}
-.cita text{font-family:Jost,sans-serif;font-weight:300;fill:var(--hilo);stroke:var(--hilo);stroke-linejoin:round;stroke-linecap:round}
-.cita .cabo{fill:none;stroke:var(--hilo);stroke-width:1.3;stroke-linecap:round}
+.cita text{font-family:Jost,sans-serif;font-weight:300;fill:#5a4527;stroke:#5a4527;stroke-linejoin:round;stroke-linecap:round}
+.cita .cabo{fill:none;stroke:var(--hilo);stroke-width:1.8;stroke-linecap:round}
 .cita figcaption{color:var(--gris);width:min(100%,820px);margin:0 auto;text-align:right}
 .poema{position:relative;height:640vh}
 .poema .mesa{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -217,7 +217,7 @@ i[data-h]{position:absolute;width:0;height:0}
 <style>
 .yo{position:relative;overflow-x:clip;padding:clamp(90px,18vh,190px) var(--g);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,100px);align-items:center;background:var(--papel)}
 .retrato{position:relative;justify-self:center;width:min(108%,590px,74vh);aspect-ratio:1200/1300;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y}
-.retrato canvas{position:absolute;left:-35%;top:-20%;width:170%;height:140%;pointer-events:none}
+.retrato.sobre{z-index:1}.retrato canvas{position:absolute;left:-35%;top:-20%;width:170%;height:140%;pointer-events:none}
 .retrato:focus-visible{outline:1px solid var(--hilo);outline-offset:18px}
 .yo p{font-size:clamp(20px,1.8vw,25px);font-weight:300;line-height:1.5;max-width:27em}
 .yo .lema-yo{font-size:clamp(27px,2.9vw,44px);font-weight:200;line-height:1.24;letter-spacing:-.01em;max-width:16em;text-wrap:balance;margin-bottom:.5em}
@@ -259,6 +259,7 @@ const alts=['Retrato antiguo desenfocado y, delante, un rostro impreso en una ho
 $$('.foto').forEach(f=>{
  const {n,x,y,z}=f.dataset,m=.5/z,cx=lim(+x,m,1-m),cy=lim(+y,m,1-m);
  f.insertAdjacentHTML('beforeend',`<button aria-expanded="false" aria-label="${alts[n-1]}. Ver el detalle"><img src="obra/hilos-${n}.jpg" width="1190" height="790" alt=""><span class="nudo" style="--x:${x*100}%;--y:${y*100}%"></span></button><figcaption>${txt[n-1]}</figcaption>`);
+ const an=$$('i[data-h]',f)[1];an.style.cssText=`left:${x*100}%;top:${y*100}%`;$('button',f).append(an);
  const b=$('button',f),im=$('img',f);
  b.onclick=()=>{const a=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',a);im.style.transform=a?`scale(${z}) translate(${(.5-cx)*100}%,${(.5-cy)*100}%)`:''};
  b.onkeydown=e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true')b.click()};
@@ -300,8 +301,6 @@ function cose(){
  const P=$$('i[data-h]').map(e=>{const r=e.getBoundingClientRect(),d=e.hasAttribute('data-r');return [d?r.left-B.left:lim(r.left-B.left,10,W-10),r.top-B.top,d,e.hasAttribute('data-t'),e.hasAttribute('data-s'),e.hasAttribute('data-f')]});
  // si la hoja queda debajo, el hilo da la vuelta con holgura
  if(P[1][0]<P[0][0]+30){const x=Math.min(P[0][0]+26,W-12);P.splice(1,0,[x,P[0][1]+30,0,0,0,0,1])}
- // en la entrega el hilo se vuelve luz: marrón, dorado y otra vez marrón
- const ce=$('.cierre').getBoundingClientRect(),luz=$('#luz');luz.setAttribute('y1',ce.top-B.top-innerHeight*.12);luz.setAttribute('y2',ce.bottom-B.top);
  let d=`M${P[0][0]} ${P[0][1]}`;
  for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=c[2]&&b[2]?.05:.2;
   // la firma sale en horizontal; en la punta de la hoja toma la direccion del nervio
@@ -407,10 +406,10 @@ addEventListener('scroll',()=>requestAnimationFrame(teje),{passive:true});new Re
   for(const c of vuelan){const t=c.t,u=t*t*(3-2*t),b=c.a+Math.sin(T*.6+c.s)*.25,dx=(Math.cos(b)*.75+.35)*c.l*u+Math.sin(T*1.1+c.s)*7*u,dy=(Math.sin(b)*.75-.4)*c.l*u+Math.cos(T*.9+c.s)*7*u;
    cx.save();cx.translate(c.x+dx,c.y+dy);cx.rotate(c.r*u+Math.sin(T+c.s)*.2*u);const k=1-.35*u;cx.scale(k,k*(1-.5*u*Math.abs(Math.sin(T*.8+c.s))));cx.translate(-c.x,-c.y);cx.globalAlpha=1-.45*u;cx.fill(c.c);cx.restore()}
   // el hilo: puntadas sobre la hoja y un cabo suelto que se mece
-  cx.globalAlpha=1;cx.strokeStyle='#7d5f3a';cx.lineCap='round';cx.lineWidth=1.7/E;const w=quieto?0:Math.sin(T*1.3)*16,w2=quieto?0:Math.cos(T*.9)*12;
+  cx.globalAlpha=1;cx.strokeStyle='#ff8a00';cx.lineCap='round';cx.lineWidth=2.2/E;const w=quieto?0:Math.sin(T*1.3)*16,w2=quieto?0:Math.cos(T*.9)*12;
   cx.beginPath();cx.moveTo(NU[0],NU[1]);cx.bezierCurveTo(NU[0]+80,NU[1]-80+w,NU[0]+170,NU[1]+25+w2,NU[0]+240,NU[1]-55);cx.bezierCurveTo(NU[0]+280,NU[1]-105-w2,NU[0]+315,NU[1]-62+w,NU[0]+362,NU[1]-82+w2);cx.stroke();
-  const p=quieto?.5:(T%2.4)/2.4;cx.fillStyle='#7d5f3a';cx.beginPath();cx.arc(NU[0],NU[1],5.2/E,0,7);cx.fill();
-  if(px===null&&!suelta){cx.globalAlpha=(1-p)*.8;cx.lineWidth=1.2/E;cx.beginPath();cx.arc(NU[0],NU[1],(6+p*22)/E,0,7);cx.stroke()}
+  const p=quieto?.5:(T%2.4)/2.4;cx.fillStyle='#ff8a00';cx.beginPath();cx.arc(NU[0],NU[1],8/E,0,7);cx.fill();
+  if(px===null&&!suelta){cx.globalAlpha=(1-p)*.8;cx.lineWidth=2/E;cx.beginPath();cx.arc(NU[0],NU[1],(9+p*24)/E,0,7);cx.stroke()}
   if(cerca&&!quieto)requestAnimationFrame(pinta);else corre=false;
  }
  const anda=()=>{if(!listo||!E||corre)return;corre=true;requestAnimationFrame(pinta)};
