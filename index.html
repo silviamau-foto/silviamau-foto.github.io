@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:Garamond;src:url(fuentes/garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Jost;src:url(fuentes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--papel:#eceef1;--tinta:#4a3a25;--gris:#756144;--hilo:#8a5f33;--carton:#b3aea4;--g:max(5vw,20px)}
+:root{color-scheme:light;--papel:#eceef1;--tinta:#4a3a25;--gris:#756144;--hilo:#4f6b3a;--carton:#b3aea4;--g:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;position:relative;background:var(--papel);color:var(--tinta);font:400 18px/1.6 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,figure{margin:0;padding:0;font-weight:inherit}ul{list-style:none}
@@ -22,6 +22,8 @@ img{display:block}
 #hilo{position:absolute;inset:0;width:100%;pointer-events:none;z-index:2;overflow:visible}
 #hilo path{fill:none;stroke:url(#luz);stroke-width:2.2;stroke-linecap:round}
 #hilo g path{stroke-width:var(--w);stroke-dasharray:1 1.2;stroke-dashoffset:1.1;opacity:0;transition:stroke-dashoffset .5s ease-in,opacity .1s .4s}
+#hilo g path.hj{fill:var(--c);stroke:none;transform:scale(0);transition:transform .4s,opacity .2s}
+#hilo g .crece path.hj{opacity:.92;transform:none;transition:transform 1.4s cubic-bezier(.2,.8,.3,1) var(--d),opacity .3s var(--d)}
 #hilo g .crece path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset var(--t) cubic-bezier(.3,.1,.3,1) var(--d),opacity .01s var(--d)}
 @media(prefers-reduced-motion:reduce){#hilo g path{transition:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -47,12 +49,12 @@ nav{display:flex;gap:clamp(18px,2.8vw,42px)}nav a{padding:10px 0;text-decoration
 @keyframes llegar{from{opacity:0}}
 .portada h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 i[data-h]{position:absolute;width:0;height:0}
-@media(min-width:701px){header nav{writing-mode:vertical-rl;gap:26px;padding-top:4px}header nav a{padding:0 10px;letter-spacing:.06em}}
+@media(min-width:701px){header nav{flex-direction:column;align-items:flex-start;gap:14px;padding-top:4px}header nav a{padding:3px 0;letter-spacing:.05em}}
 @media(max-width:700px){header{flex-direction:column;gap:14px;padding-top:18px}header img{width:min(calc(100vw - 2*var(--g) - 70px),262px)}}
 @media(max-width:640px){.hoja{width:150vw;right:-28vw;top:55%}}
 </style>
 <header>
-  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=11" alt="" width="1014" height="292"><i data-h data-s style="left:99.6%;top:6.9%"></i></a>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=12" alt="" width="1014" height="292"><i data-h data-s style="left:99.6%;top:6.9%"></i></a>
   <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#alveo">Álveo</a><a href="#silvia">Silvia</a></nav>
 </header>
 <section class="portada" id="inicio">
@@ -88,12 +90,14 @@ i[data-h]{position:absolute;width:0;height:0}
 .foto img{width:100%;height:auto;transition:transform 1.7s cubic-bezier(.3,0,.1,1)}
 .foto figcaption{position:relative;z-index:2;min-height:3.2em;padding:14px 0 0;max-width:26em;color:var(--gris);opacity:0;transition:opacity .7s}
 .foto button[aria-expanded=true]+figcaption{opacity:1;transition-delay:.7s}
-.nudo{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;margin:-22px;transition:opacity .4s}
-.nudo::before,.nudo::after{content:"";position:absolute;inset:0;border:2.5px solid #c4621a;border-radius:50%;background:#fff6}
-.nudo::before{inset:13px;background:#c4621a;border:2px solid #fff;box-shadow:0 0 0 1px #c4621a,0 1px 8px #0005}
+.nudo{position:absolute;left:var(--x);top:var(--y);width:38px;height:38px;margin:-19px;transition:opacity .4s}
+.nudo::before,.nudo::after{content:"";position:absolute;inset:0;border:2.5px solid #a3121c;border-radius:50%;background:#fff6}
+.nudo::before{inset:11px;animation:latido 1.9s ease-in-out infinite;background:#a3121c;border:2px solid #fff;box-shadow:0 0 0 1px #a3121c,0 1px 8px #0005}
 .nudo::after{animation:pulso 3.6s ease-out infinite}
 @keyframes pulso{0%{transform:scale(.4);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
 [aria-expanded=true] .nudo{opacity:0}
+/* los puntos laten: dos golpes y una pausa, como un corazon */
+@keyframes latido{0%,42%,100%{transform:scale(1)}10%{transform:scale(1.28)}20%{transform:scale(1.02)}29%{transform:scale(1.17)}}
 .f1{grid-column:1/9}.f2{grid-column:7/12}.f3{grid-column:1/13}.f4{grid-column:3/9}.f5{grid-column:6/13}
 .f1 figcaption,.f3 figcaption{padding-left:var(--g)}
 @media(max-width:640px){.serie{row-gap:64px}.f1{grid-column:1/12}.f2{grid-column:3/13}.f4{grid-column:1/11}.f5{grid-column:2/13}.f4 figcaption{padding-left:var(--g)}}
@@ -101,14 +105,14 @@ i[data-h]{position:absolute;width:0;height:0}
 <section class="serie" aria-label="Fotografías de Hilos">
   <figure class="foto f1" data-n="1" data-x=".27" data-y=".53" data-z="3.1"><i data-h style="left:88%;top:-3%"></i><i data-h style="left:55%;top:50%"></i></figure>
   <figure class="foto f2" data-n="2" data-x=".41" data-y=".45" data-z="2.5"><i data-h style="left:-16%;top:18%"></i><i data-h style="left:50%;top:60%"></i></figure>
-  <figure class="foto f3" data-n="3" data-x=".45" data-y=".5" data-z="2.7"><i data-h style="left:86%;top:-5%"></i><i data-h style="left:40%;top:50%"></i></figure>
+  <figure class="foto f3" data-n="3" data-x=".465" data-y=".585" data-zx=".45" data-zy=".51" data-z="2.7"><i data-h style="left:86%;top:-5%"></i><i data-h style="left:40%;top:50%"></i></figure>
   <figure class="foto f4" data-n="4" data-x=".535" data-y=".5" data-z="2.9"><i data-h style="left:-14%;top:8%"></i><i data-h style="left:55%;top:55%"></i></figure>
   <figure class="foto f5" data-n="5" data-x=".47" data-y=".5" data-z="2.4"><i data-h style="left:-12%;top:20%"></i><i data-h style="left:67.6%;top:72.2%"></i></figure>
 </section>
 
 <style>
 .cierre{position:relative;min-height:110vh;display:grid;align-content:center;padding:12vh var(--g);background:linear-gradient(var(--papel),#f7f6f3 45%,#f7f6f3)}
-.cierre p{font-size:clamp(26px,3.6vw,54px);font-weight:200;line-height:1.25;letter-spacing:-.01em;max-width:19em}
+.cierre p{font-size:clamp(23px,2.9vw,43px);font-weight:200;line-height:1.25;letter-spacing:-.01em;max-width:19em}
 .cierre p+p{position:relative;margin:1.45em 0 0 auto;width:min(17em,100%)}
 .costura{position:relative;z-index:2;height:120px;margin-top:-60px;margin-bottom:-60px;pointer-events:none}
 .costura svg{width:100%;height:100%;display:block}
@@ -127,7 +131,7 @@ i[data-h]{position:absolute;width:0;height:0}
 .alveo canvas{position:absolute;inset:0;width:100%;height:min(100%,1300px);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
 .alveo.fin{padding-top:clamp(70px,13vh,140px)}.fin .prosa{margin-top:0}
 .lomo{position:absolute;left:0;top:0;bottom:0;width:clamp(22px,4vw,58px);background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='210' preserveAspectRatio='none' viewBox='0 0 58 210'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%23f7f5ef' stroke-width='3.4'%3E%3Cpath d='M0 14q14 -7 29 0t29 0M0 22q14 -7 29 0t29 0M0 30q14 -7 29 0t29 0'/%3E%3C/g%3E%3Cg stroke='%23805730' stroke-width='2.4'%3E%3Cpath d='M20 38v152M26 36v156M32 38v152M38 40v148'/%3E%3C/g%3E%3Cpath d='M16 112q13 -8 26 0M16 118q13 -8 26 0' stroke='%23f7f5ef' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 210px,
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='210' preserveAspectRatio='none' viewBox='0 0 58 210'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%23f7f5ef' stroke-width='3.4'%3E%3Cpath d='M0 14q14 -7 29 0t29 0M0 22q14 -7 29 0t29 0M0 30q14 -7 29 0t29 0'/%3E%3C/g%3E%3Cg stroke='%234f6b3a' stroke-width='2.4'%3E%3Cpath d='M20 38v152M26 36v156M32 38v152M38 40v148'/%3E%3C/g%3E%3Cpath d='M16 112q13 -8 26 0M16 118q13 -8 26 0' stroke='%23f7f5ef' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 210px,
  repeating-linear-gradient(90deg,#fdfcf9 0 4px,#d3cfc6 4px 5px);box-shadow:4px 0 16px #0003}
 .alveo .sobre{padding-right:var(--g)}
 .alveo h2{color:#fff}
@@ -159,7 +163,7 @@ i[data-h]{position:absolute;width:0;height:0}
   <div class="lomo" aria-hidden="true"></div>
   <div class="sobre">
     <h2>Álveo</h2>
-    <p class="lema">Un viaje al pasado para recuperar el propio presente.</p>
+    <p class="lema">Un viaje al pasado para recuperar el presente.</p>
   </div>
   <i data-h style="left:62%;top:3%"></i><i data-h style="left:84%;top:14%"></i>
   <div class="libro" tabindex="0" role="region" aria-label="Páginas del fotolibro. Pasan de lado.">
@@ -256,6 +260,7 @@ footer small{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 28p
 </footer>
 
 <script src="nervios.js"></script>
+<script src="liquidambar.js"></script>
 <script src="retrato.js?v=3"></script>
 <script>
 {
@@ -268,7 +273,7 @@ const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const txt=['Un retrato antiguo impreso en los nervios de una hoja.','La hoja perforada, sobre el pecho.','Una venda, y las manos que la sostienen.','El mismo rostro, entre los dos.','Lo que queda cuando la hoja se va.'];
 const alts=['Retrato antiguo desenfocado y, delante, un rostro impreso en una hoja','Cuerpo en movimiento tras una hoja perforada','Figura envuelta en tela blanca en la niebla','Retrato de una pareja con una hoja en primer plano','Hoja seca casi transparente sobre blanco'];
 $$('.foto').forEach(f=>{
- const {n,x,y,z}=f.dataset,m=.5/z,cx=lim(+x,m,1-m),cy=lim(+y,m,1-m);
+ const {n,x,y,z,zx=x,zy=y}=f.dataset,m=.5/z,cx=lim(+zx,m,1-m),cy=lim(+zy,m,1-m);
  f.insertAdjacentHTML('beforeend',`<button aria-expanded="false" aria-label="${alts[n-1]}. Ver el detalle"><img src="obra/hilos-${n}.jpg" width="1190" height="790" alt=""><span class="nudo" style="--x:${x*100}%;--y:${y*100}%"></span></button><figcaption>${txt[n-1]}</figcaption>`);
  const an=$$('i[data-h]',f)[1];an.style.cssText=`left:${x*100}%;top:${y*100}%`;$('button',f).append(an);
  const b=$('button',f),im=$('img',f);
@@ -302,7 +307,7 @@ function lamina(cv,{tinta,luz,girar}){
  caja.addEventListener('pointerleave',()=>{vivo=false;pide()});
  addEventListener('scroll',pide,{passive:true});new ResizeObserver(mide).observe(cv);
 }
-lamina($('#nervios'),{tinta:'#a9adb322',luz:'#7a5136'});
+lamina($('#nervios'),{tinta:'#a9adb31f',luz:'#a7b2ba'});
 lamina($('#cauce'),{tinta:'#ffffff2e',luz:'#ffffff',girar:Math.PI});
 
 // ---------- el hilo que cose la página ----------
@@ -314,8 +319,8 @@ function cose(){
  if(P[1][0]<P[0][0]+30){const x=Math.min(P[0][0]+26,W-12);P.splice(1,0,[x,P[0][1]+30,0,0,0,0,1])}
  // el hilo sale de la U con su mismo color
  const luz=$('#luz'),zona=(q,...c)=>{const r=$(q).getBoundingClientRect();return c.map((k,i)=>[r.top-B.top+r.height*(i+.5)/c.length,k])},y0=P[0][1]+4;
- // marrones segun la zona: mas dorado sobre las fotos oscuras, mas oscuro sobre el carton del libro
- const T=[[0,'#5f3d20'],[y0+60,'#5f3d20'],[y0+330,'#8a5f33'],...zona('.piel','#a87b3c','#7a5230','#6b4526','#a87b3c'),...$$('.foto').flatMap((_,i)=>zona('.f'+(i+1),['#c0924a','#8a5f33','#8f6233','#c0924a','#7a5230'][i])),...zona('.cierre','#a87b3c','#b98a42'),...zona('#alveo','#5a3b21','#4f331c'),...zona('.cita','#9c7038'),...zona('.poema','#7a5230','#a87b3c','#7a5230'),...zona('.alveo.fin','#4f331c'),...zona('#silvia','#a87b3c','#7a5230')].sort((a,b)=>a[0]-b[0]);
+ // empieza en marron y reverdece poco a poco hasta llegar a Alveo; desde ahi ya es verde
+ const T=[[0,'#5f3d20'],[y0+60,'#5f3d20'],[y0+330,'#8a5f33'],...zona('.piel','#8a5f33','#6f4826','#6f4c26','#85622f'),...$$('.foto').flatMap((_,i)=>zona('.f'+(i+1),['#b08d48','#7d6430','#74672f','#9d984e','#687035'][i])),...zona('.cierre','#647338','#5b7339'),...zona('#alveo','#3f5a30','#385029'),...zona('.cita','#5f7a40'),...zona('.poema','#4f6b3a','#6a8347','#4f6b3a'),...zona('.alveo.fin','#385029'),...zona('#silvia','#5f7a40','#4f6b3a')].sort((a,b)=>a[0]-b[0]);
  luz.setAttribute('y2',H);luz.innerHTML=T.map(([y,c])=>`<stop offset="${(y/H).toFixed(5)}" stop-color="${c}"/>`).join('');
  let d=`M${P[0][0]} ${P[0][1]}`;
  const V=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=c[2]&&b[2]?.05:.2;
@@ -345,7 +350,7 @@ function ramifica(B,W){
  // la rama se separa del hilo y no pisa ni el hilo ni otra rama
  const M=pts.slice(),dc=DC,nM=M.length;
  const lejos=(x,y,m)=>!M.some(q=>Math.abs(q[0]-x)<m&&Math.abs(q[1]-y)<m&&Math.hypot(q[0]-x,q[1]-y)<m);
- const chico=W<760,max=chico?125:225,min=chico?44:60;ramas=[];let html='',l=entre(60,160),lado=1;
+ const chico=W<760,max=chico?125:225,min=chico?44:60;ramas=[];const yv=$('.f2').getBoundingClientRect().top-B.top,ya=$('#alveo').getBoundingClientRect().top-B.top,verdes=['#6d8446','#587238','#869a55','#5f7a40','#a09c55'];let html='',l=entre(60,160),lado=1;
  while(l<largo-60){
   const k=l/dc,qa=M[Math.min(nM-1,k|0)],qb=M[Math.min(nM-1,(k|0)+1)],q={x:qa[0]+(qb[0]-qa[0])*(k%1),y:qa[1]+(qb[1]-qa[1])*(k%1)},m0=M[Math.max(0,Math.round(l/dc)-1)],m1=M[Math.min(nM-1,Math.round(l/dc)+1)],an=Math.atan2(m1[1]-m0[1],m1[0]-m0[0]);let hecho=false;
   if(libre(q.x,q.y))for(let v=0;v<7&&!hecho;v++){
@@ -355,7 +360,9 @@ function ramifica(B,W){
    for(let i=1;i<pasos;i++){const f=(i+entre(-.25,.25))/pasos,e=eje[Math.min(eje.length-2,Math.max(1,Math.round(f*(eje.length-1))))];lat=-lat;const l2=L*(.52-.36*f)*entre(.6,1.15);if(l2<7)continue;
     const n2=tallo(e[0],e[1],e[2]+lat*entre(.8,1.1),l2,-lat*entre(.5,1));if(!n2.every(p=>libre(p[0],p[1]))||!lejos(n2[n2.length-1][0],n2[n2.length-1][1],9))continue;o.push([n2,1.05,f*1.25+.15,.9]);
     if(l2>24)for(let j=1,m=Math.round(l2/13);j<m;j++){const g=j/m,h=n2[Math.min(n2.length-2,Math.round(g*(n2.length-1)))],l3=l2*(.42-.25*g)*entre(.6,1.2);if(l3<4)continue;const n3=tallo(h[0],h[1],h[2]+(j%2?1:-1)*entre(.7,1),l3,(j%2?-1:1)*.5);if(n3.every(p=>libre(p[0],p[1])))o.push([n3,.65,f*1.25+.5+g*.6,.6])}}
-   html+='<g>'+o.map(([p,w,t,u])=>`<path pathLength="1" d="${traza(p)}" style="--w:${w};--d:${(t+.35).toFixed(2)}s;--t:${u}s"/>`).join('')+'</g>';ramas.push(l/largo);for(const p of eje.slice(1))M.push(p);hecho=true;lado=-sg}
+   // segun el hilo reverdece, a las ramas les brotan hojas
+   const vd=lim((q.y-yv)/(ya-yv)),hj=[];for(const [p,,t,u] of vd>0?o:[]){const f=p[p.length-1];if(u<.8?az()>vd*.18:az()>vd*.85)continue;const l=entre(8,15)*(chico?.85:1)*(.6+.4*vd),w=l*entre(.24,.34),a=f[2]+entre(-.35,.35),c=Math.cos(a),n=Math.sin(a),k=(m,z)=>`${(f[0]+c*m-n*z).toFixed(1)} ${(f[1]+n*m+c*z).toFixed(1)}`;if(!libre(f[0]+c*l,f[1]+n*l))continue;hj.push(`<path class="hj" d="M${k(0,0)}C${k(l*.25,w*1.1)} ${k(l*.65,w)} ${k(l,0)}C${k(l*.6,-w*.9)} ${k(l*.2,-w)} ${k(0,0)}Z" style="--c:${verdes[az()*5|0]};--d:${(t+u*.8+.5).toFixed(2)}s;transform-origin:${f[0].toFixed(1)}px ${f[1].toFixed(1)}px"/>`)}
+   html+='<g>'+o.map(([p,w,t,u])=>`<path pathLength="1" d="${traza(p)}" style="--w:${w};--d:${(t+.35).toFixed(2)}s;--t:${u}s"/>`).join('')+hj.join('')+'</g>';ramas.push(l/largo);for(const p of eje.slice(1))M.push(p);hecho=true;lado=-sg}
   l+=hecho?(az()<.22?entre(40,90):entre(chico?170:230,chico?420:560)):entre(30,70)}
  gr.innerHTML=html;
 }
@@ -395,7 +402,7 @@ addEventListener('scroll',()=>requestAnimationFrame(teje),{passive:true});new Re
 // ---------- el poema que se vuelve hoja ----------
 {
  const caja=$('.poema'),cv=$('canvas',caja),cx=cv.getContext('2d'),ver=$$('li',caja),tallo=$('#tallo');
- const seg=[...NERVIOS.map(n=>[n[0],n[1],n[2],n[3],n[4],n[5]]),...MALLA.map(m=>[m[0],m[1],m[2],m[3],.55,m[4]+3])].sort((a,b)=>a[5]-b[5]);
+ const seg=LIQ.slice().sort((a,b)=>a[5]-b[5]),tej=new Image,mk=document.createElement('canvas'),mx2=mk.getContext('2d');tej.src='obra/liquidambar.webp';tej.decode().then(()=>pide()).catch(()=>{});let CE=[],caja2;
  let W,H,D,G=[],pend=false,listo=false;
  const az=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
  function prepara(){
@@ -409,7 +416,10 @@ addEventListener('scroll',()=>requestAnimationFrame(teje),{passive:true});new Re
    for(let j=0;j<d.height;j++)for(let i=0;i<d.width;i++)if(d.data[(j*d.width+i)*4+3]>90)P.push([l+i,t+j,i/d.width]);return P.length?P:[[l,t,0]]});
   const tot=pts.reduce((a,p)=>a+p.length,0);let k=0,ac=0;G=[];
   pts.forEach((P,i)=>{ac+=P.length;const fin=i===pts.length-1?seg.length:Math.round(seg.length*ac/tot),g=[];
-   for(;k<fin;k++){const s=seg[k],p=P[(az()*P.length)|0];g.push([p[0],p[1],X+s[0]*e,Y+s[1]*e,X+s[2]*e,Y+s[3]*e,Math.max(.45,s[4]*e*1.15),p[2]*.42+az()*.16,(az()-.5)*H*.3,(az()-.3)*H*.16])}G.push(g)});
+   for(;k<fin;k++){const s=seg[k],p=P[(az()*P.length)|0];g.push([p[0],p[1],X+s[0]*e,Y+s[1]*e,X+s[2]*e,Y+s[3]*e,Math.max(.45,s[4]*e*1.15),p[2]*.42+az()*.16,(az()-.5)*H*.3,(az()-.3)*H*.16,s[6]])}G.push(g)});
+  // cada celda del tejido aparece cuando ya se han posado los nervios de alrededor
+  const cor=[];let q0=0;G.forEach((g,i)=>{q0+=g.length;cor.push([seg[Math.min(q0,seg.length)-1][5],i])});
+  CE=TEJIDO.map(c=>{const i=(cor.find(v=>v[0]>=c[0])||cor[cor.length-1])[1];return [Math.min(.9,(i+1.15+az()*.9)/(G.length+1.2)),c.slice(1).map((v,j)=>j%2?Y+v*e:X+v*e)]});caja2=[X-30*e,Y+90*e,1080*e,1110*e];mk.width=cv.width;mk.height=cv.height;
   listo=true;pide();
  }
  const sua=t=>t*t*t*(t*(t*6-15)+10);
@@ -419,8 +429,12 @@ addEventListener('scroll',()=>requestAnimationFrame(teje),{passive:true});new Re
   cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);cx.lineCap='round';const quietas={},vuelo={};
   G.forEach((g,i)=>{const q=(p-i*paso)/(paso*2.2);ver[i].style.opacity=quieto?1:1-.74*lim(q*1.7-.15);if(q<=0)return;
    for(const a of g){const t=lim((q-a[7])/.42);if(t<=0)continue;const u=sua(t),c=Math.sin(Math.PI*u),mx=(a[2]+a[4])/2,my=(a[3]+a[5])/2,x=a[0]+(mx-a[0])*u+c*a[9],y=a[1]+(my-a[1])*u+c*a[8],l=.12+.88*u*u,dx=(a[4]-a[2])/2*l,dy=(a[5]-a[3])/2*l;
-    const k=Math.round(a[6]*4)/4||.5;((t<1?vuelo:quietas)[k]??=[]).push(x-dx,y-dy,x+dx,y+dy)}});
-  for(const [M,col] of [[quietas,'#6d4a33'],[vuelo,'#7d5f3a']]){cx.globalAlpha=W<=760&&M===quietas?.2+.8*lim((p-.8)/.16):1;cx.strokeStyle=col;for(const k in M){cx.lineWidth=col==='#7d5f3a'?Math.max(1,k):k;cx.beginPath();const m=M[k];for(let j=0;j<m.length;j+=4){cx.moveTo(m[j],m[j+1]);cx.lineTo(m[j+2],m[j+3])}cx.stroke()}}
+    const k=a[10]+'|'+(Math.round(a[6]*4)/4||.5);((t<1?vuelo:quietas)[k]??=[]).push(x-dx,y-dy,x+dx,y+dy)}});
+  const vel=W<=760?.2+.8*lim((p-.8)/.16):1;
+  if(tej.complete&&tej.naturalWidth){mx2.setTransform(D,0,0,D,0,0);mx2.globalCompositeOperation='source-over';mx2.clearRect(0,0,W,H);mx2.fillStyle=mx2.strokeStyle='#000';mx2.lineWidth=1;const N=[[],[],[],[],[]];for(const c of CE){const a=Math.ceil(lim((p-c[0])/.07)*5);if(a)N[a-1].push(c[1])}
+   N.forEach((l,i)=>{if(!l.length)return;mx2.globalAlpha=(i+1)/5;mx2.beginPath();for(const c of l){mx2.moveTo(c[0],c[1]);for(let j=2;j<c.length;j+=2)mx2.lineTo(c[j],c[j+1]);mx2.closePath()}mx2.fill();mx2.stroke()});
+   mx2.globalAlpha=1;mx2.globalCompositeOperation='source-in';mx2.drawImage(tej,...caja2);cx.globalAlpha=vel;cx.drawImage(mk,0,0,W,H)}
+  for(const M of [quietas,vuelo]){cx.globalAlpha=M===quietas?vel:1;for(const k in M){const [c,w]=k.split('|');cx.strokeStyle=OTONO[c];cx.lineWidth=M===vuelo?Math.max(1,w):+w;cx.beginPath();const m=M[k];for(let j=0;j<m.length;j+=4){cx.moveTo(m[j],m[j+1]);cx.lineTo(m[j+2],m[j+3])}cx.stroke()}}
  }
  const pide=()=>{if(!pend){pend=true;requestAnimationFrame(pinta)}};
  addEventListener('scroll',pide,{passive:true});let to;new ResizeObserver(()=>{clearTimeout(to);to=setTimeout(prepara,120)}).observe(cv);document.fonts?.ready.then(prepara);
@@ -456,9 +470,9 @@ addEventListener('scroll',()=>requestAnimationFrame(teje),{passive:true});new Re
   for(const c of vuelan){const t=c.t,u=t*t*(3-2*t),b=c.a+Math.sin(T*.6+c.s)*.25,dx=(Math.cos(b)*.75+.35)*c.l*u+Math.sin(T*1.1+c.s)*7*u,dy=(Math.sin(b)*.75-.4)*c.l*u+Math.cos(T*.9+c.s)*7*u;
    cx.save();cx.translate(c.x+dx,c.y+dy);cx.rotate(c.r*u+Math.sin(T+c.s)*.2*u);const k=1-.35*u;cx.scale(k,k*(1-.5*u*Math.abs(Math.sin(T*.8+c.s))));cx.translate(-c.x,-c.y);cx.globalAlpha=1-.45*u;cx.fill(c.c);cx.restore()}
   // el hilo: puntadas sobre la hoja y un cabo suelto que se mece
-  cx.globalAlpha=1;cx.strokeStyle='#8a5f33';cx.lineCap='round';cx.lineWidth=2.2/E;const w=quieto?0:Math.sin(T*1.3)*16,w2=quieto?0:Math.cos(T*.9)*12;
+  cx.globalAlpha=1;cx.strokeStyle='#4f6b3a';cx.lineCap='round';cx.lineWidth=2.2/E;const w=quieto?0:Math.sin(T*1.3)*16,w2=quieto?0:Math.cos(T*.9)*12;
   cx.beginPath();cx.moveTo(NU[0],NU[1]);cx.bezierCurveTo(NU[0]+80,NU[1]-80+w,NU[0]+170,NU[1]+25+w2,NU[0]+240,NU[1]-55);cx.bezierCurveTo(NU[0]+280,NU[1]-105-w2,NU[0]+315,NU[1]-62+w,NU[0]+362,NU[1]-82+w2);cx.stroke();
-  const p=quieto?.5:(T%2.4)/2.4;cx.fillStyle='#c4621a';cx.beginPath();cx.arc(NU[0],NU[1],8/E,0,7);cx.fill();
+  const p=quieto?.5:(T%2.4)/2.4;cx.fillStyle='#a3121c';cx.beginPath();cx.arc(NU[0],NU[1],(6.5+(quieto?0:1.6*Math.max(0,Math.sin(T*3.3))**6+1*Math.max(0,Math.sin(T*3.3-1.1))**6))/E,0,7);cx.fill();
   if(px===null&&!suelta){cx.globalAlpha=(1-p)*.8;cx.lineWidth=2/E;cx.beginPath();cx.arc(NU[0],NU[1],(9+p*24)/E,0,7);cx.stroke()}
   if(cerca&&!quieto)requestAnimationFrame(pinta);else corre=false;
  }
