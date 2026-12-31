@@ -32,23 +32,31 @@ img{display:block}
 
 <style>
 header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--g)}
-header>a{position:relative}header img{width:clamp(264px,28vw,404px);height:auto}
+header>a{position:relative}header img{width:clamp(220px,21vw,296px);height:auto}
 nav{display:flex;gap:clamp(18px,2.8vw,42px)}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 .portada{position:relative;overflow-x:clip;height:100vh;height:100svh;min-height:540px}
 .hoja{position:absolute;right:0;top:50%;width:min(92vw,150svh);transform:translateY(-50%)}
-.hoja img{width:100%;height:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);mask-composite:intersect;animation:llegar 2.4s ease-out both}
+.hoja>img:first-child{width:100%;height:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%,#000 82%,#0000),linear-gradient(#0000,#000 16%,#000 84%,#0000);mask-composite:intersect;animation:llegar 2.4s ease-out both}
+/* kintsugi: el trozo suelto vuelve a la hoja y el hilo lo cose sin esconder la herida */
+.hoja .trozo{position:absolute;left:35.654%;top:43.093%;width:16.359%;height:auto;mix-blend-mode:multiply;transform-origin:90% 80%;transform:translate(-46%,34%) rotate(-21deg);opacity:.72;animation:flota 7s ease-in-out infinite alternate;transition:transform 3s cubic-bezier(.45,0,.15,1),opacity 3s}
+@keyframes flota{to{translate:-5px 7px;rotate:-2.5deg}}
+.hoja.cosida .trozo{transform:none;opacity:1;animation:none}
+.puntos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.puntos path{fill:none;stroke:#b98a42;stroke-width:2.3;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.1;opacity:0}
+.cosida .puntos path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .5s ease-out var(--d),opacity .01s var(--d)}
 @keyframes llegar{from{opacity:0}}
 .portada h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 i[data-h]{position:absolute;width:0;height:0}
-@media(max-width:700px){header{flex-direction:column;gap:14px;padding-top:18px}header img{width:min(calc(100vw - 2*var(--g) - 44px),320px)}}
+@media(min-width:701px){header nav{writing-mode:vertical-rl;gap:26px;padding-top:4px}header nav a{padding:0 10px;letter-spacing:.06em}}
+@media(max-width:700px){header{flex-direction:column;gap:14px;padding-top:18px}header img{width:min(calc(100vw - 2*var(--g) - 70px),262px)}}
 @media(max-width:640px){.hoja{width:150vw;right:-28vw;top:55%}}
 </style>
 <header>
-  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=10" alt="" width="1214" height="284"><i data-h data-s style="left:99.7%;top:38.7%"></i></a>
+  <a href="#inicio" aria-label="Silvia Mau, inicio"><img src="obra/logo.svg?v=11" alt="" width="1014" height="292"><i data-h data-s style="left:99.6%;top:6.9%"></i></a>
   <nav aria-label="Principal"><a href="#hilos">Hilos</a><a href="#alveo">Álveo</a><a href="#silvia">Silvia</a></nav>
 </header>
 <section class="portada" id="inicio">
-  <div class="hoja"><img src="obra/hilos-5.jpg" width="1192" height="789" alt="Una hoja seca, casi transparente"><i data-h data-t style="left:35.3%;top:19.4%"></i><i data-h style="left:38.9%;top:27.6%"></i><i data-h style="left:43.1%;top:37.2%"></i><i data-h style="left:47%;top:47.6%"></i><i data-h style="left:50.2%;top:54.8%"></i><i data-h style="left:52.5%;top:60%"></i><i data-h style="left:58.8%;top:66%"></i><i data-h data-f style="left:67.6%;top:72.2%"></i></div>
+  <div class="hoja"><img src="obra/hoja-rota.jpg" width="1192" height="789" alt="Una hoja seca, casi transparente, a la que le falta un trozo"><img class="trozo" src="obra/hoja-trozo.jpg" width="195" height="180" alt=""><svg class="puntos" viewBox="0 0 1192 789" aria-hidden="true"><path pathLength="1" style="--d:2.50s;stroke-width:1.5" d="M541 386Q551 374 563 366"/><path pathLength="1" style="--d:2.84s;stroke-width:1.2" d="M557 414Q562 396 577 384"/><path pathLength="1" style="--d:3.18s;stroke-width:1.6" d="M566 424Q580 414 596 411"/><path pathLength="1" style="--d:3.52s;stroke-width:1.25" d="M582 447Q586 434 603 422"/><path pathLength="1" style="--d:3.86s;stroke-width:1.5" d="M593 463Q605 454 617 453"/><path pathLength="1" style="--d:4.20s;stroke-width:1.1" d="M600 477Q608 465 619 461"/></svg><i data-h data-t style="left:35.3%;top:19.4%"></i><i data-h style="left:38.9%;top:27.6%"></i><i data-h style="left:43.1%;top:37.2%"></i><i data-h style="left:47%;top:47.6%"></i><i data-h style="left:50.2%;top:54.8%"></i><i data-h style="left:52.5%;top:60%"></i><i data-h style="left:58.8%;top:66%"></i><i data-h data-f style="left:67.6%;top:72.2%"></i></div>
   <h1>Silvia Mau</h1>
   <i data-h style="left:74%;top:97%"></i>
 </section>
@@ -359,8 +367,9 @@ function tira(){
 }
 let escrita=quieto||scrollY>200;hilo.style.transition=escrita?'stroke-dashoffset .7s ease-out':'none';
 // primero se escribe el nombre; despues el hilo sale de la u hacia la hoja
-const suelta=ms=>{if(escrita)return;escrita=true;hilo.style.transition=`stroke-dashoffset ${ms}s ease-in-out`;hasta=performance.now()+ms*600;setTimeout(tira,ms*600+20);tira();setTimeout(()=>hilo.style.transition='stroke-dashoffset .7s ease-out',ms*1000)};
-setTimeout(()=>suelta(2.6),3750);addEventListener('scroll',()=>{if(scrollY>120)suelta(1.2)},{passive:true});
+const cosida=()=>$('.hoja').classList.add('cosida');if(escrita)cosida();
+const suelta=ms=>{if(escrita)return;escrita=true;setTimeout(cosida,ms*650);hilo.style.transition=`stroke-dashoffset ${ms}s ease-in-out`;hasta=performance.now()+ms*600;setTimeout(tira,ms*600+20);tira();setTimeout(()=>hilo.style.transition='stroke-dashoffset .7s ease-out',ms*1000)};
+setTimeout(()=>suelta(2.6),3500);addEventListener('scroll',()=>{if(scrollY>120)suelta(1.2)},{passive:true});
 addEventListener('scroll',tira,{passive:true});new ResizeObserver(cose).observe(document.body);document.fonts?.ready.then(cose);
 
 // ---------- la cita, hecha de hilo ----------
