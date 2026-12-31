@@ -339,7 +339,7 @@ function ramifica(B,W){
  // zonas que se respetan: textos, menu, puntos, retrato y libro
  const Z=[];const veda=(q,m,col)=>$$(q).forEach(e=>{const r=e.getBoundingClientRect(),c=col&&e.closest(col).getBoundingClientRect();if(r.width)Z.push([r.left-B.left-m,(c||r).top-B.top-m,r.right-B.left+m,(c||r).bottom-B.top+m])});
  veda('header>a,header nav',14);veda('main .sobre:not(.retrato)>*,main p.sobre,.prosa p,.video,.yo p,.yo h3,.yo li,.mail,footer nav,footer small,h2',16);veda('.nudo',26);veda('.retrato,.libro,.hoja img',0);veda('.cita svg,.cita figcaption',20,'.cita');veda('.poema',-W*.075);
- const libre=(x,y)=>x>6&&x<W-6&&!Z.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]);
+ const libre=(x,y)=>x>6&&x<W-6&&y>10&&!Z.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3]);
  const tallo=(x,y,a,L,k)=>{const n=Math.max(4,Math.round(L/7)),p=[[x,y,a]];for(let i=0;i<n;i++){a+=k/n+entre(-.07,.07);x+=Math.cos(a)*L/n;y+=Math.sin(a)*L/n;p.push([x,y,a])}return p};
  const traza=p=>{let d=`M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;for(let i=1;i<p.length-1;i++)d+=`Q${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)} ${((p[i][0]+p[i+1][0])/2).toFixed(1)} ${((p[i][1]+p[i+1][1])/2).toFixed(1)}`;const u=p[p.length-1];return d+`L${u[0].toFixed(1)} ${u[1].toFixed(1)}`};
  // la rama se separa del hilo y no pisa ni el hilo ni otra rama
